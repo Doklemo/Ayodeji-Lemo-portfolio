@@ -72,12 +72,24 @@
   <link rel="stylesheet" href="css/components.css?v=10">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/pages/home.css">
+  <link rel="stylesheet" href="css/entrance.css">
+  <link rel="stylesheet" href="css/entrance-puzzle.css">
+  <script src="js/entrance-variant.js" defer></script>
+  <script src="js/entrance.js" defer></script>
+  <script src="js/entrance-puzzle.js" defer></script>
 
   <!-- Custom Cursor -->
   <link rel="stylesheet" href="css/cursor.css">
 </head>
 
 <body>
+
+  <div class="entrance" hidden aria-hidden="true">
+    <div class="entrance-scene">
+      <canvas class="entrance-rain"></canvas>
+      <span class="entrance-progress">0%</span>
+    </div>
+  </div>
 
   <!-- Skip Link -->
   <a href="#main" class="skip-link">Skip to content</a>
@@ -1245,6 +1257,11 @@
       <video src="" autoplay loop muted controls playsinline class="lightbox-video" style="display: none;"></video>
     </div>
   </dialog>
+
+  <div class="puzzle-entrance" hidden inert aria-hidden="true">
+    <div class="puzzle-pieces"></div>
+    <span class="entrance-progress puzzle-progress">0%</span>
+  </div>
 
   <script src="js/main.js"></script>
 

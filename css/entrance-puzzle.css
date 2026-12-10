@@ -1,0 +1,52 @@
+.puzzle-entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background: #20232a;
+  pointer-events: none;
+}
+
+.puzzle-entrance[hidden] {
+  display: none;
+}
+
+.puzzle-piece,
+.puzzle-slice,
+.puzzle-page {
+  position: absolute;
+}
+
+.puzzle-slice {
+  inset: 0;
+}
+
+.puzzle-page {
+  background: var(--color-fill-primary);
+}
+
+.puzzle-page .site-nav {
+  position: absolute;
+  background: var(--color-fill-primary);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.puzzle-page *,
+.puzzle-page *::before,
+.puzzle-page *::after {
+  animation: none;
+  transition: none;
+}
+
+.puzzle-progress {
+  z-index: 30;
+  color: #fff;
+  text-shadow: 0 2px 12px #20232a, 0 2px 24px #20232a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .puzzle-entrance {
+    display: none;
+  }
+}

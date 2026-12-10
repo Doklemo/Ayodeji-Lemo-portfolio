@@ -1,0 +1,59 @@
+.entrance[hidden] {
+  display: none;
+}
+
+.entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.entrance-scene,
+.entrance-reveal-tile {
+  position: absolute;
+  inset: 0;
+}
+
+.entrance-scene {
+  background: #FCFCFD;
+}
+
+.entrance-reveal-tile {
+  overflow: hidden;
+  background: #fff;
+  transform-origin: top left;
+}
+
+.entrance-reveal-tile > * {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.entrance-rain {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.entrance-progress {
+  position: absolute;
+  right: max(clamp(20px, 4vw, 64px), env(safe-area-inset-right));
+  bottom: max(clamp(20px, 4vw, 64px), env(safe-area-inset-bottom));
+  color: var(--color-label-primary);
+  font: 500 clamp(2rem, 6vw, 5rem)/1 ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  text-shadow: 0 1px 5px #fff, 0 1px 12px #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrance {
+    display: none;
+  }
+}
