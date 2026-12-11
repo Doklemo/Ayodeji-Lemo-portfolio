@@ -124,7 +124,7 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="hero-inner" id="hero-text">
+        <div class="hero-inner">
           <div class="hero-availability animate-fade-up">
             <span class="badge badge-yellow">Product Designer</span>
             <span class="availability-text">I also build with AI</span>
@@ -133,9 +133,14 @@
             <strong class="hero-strong">Turning complex problems into simple, scalable digital products</strong>
           </h1>
           <p class="hero-sub animate-fade-up">
-            I'm <span class="hero-name-highlight">Ayodeji Lemo</span>, A 0→1 Product Designer with 5+ years of
+            I'm <span class="hero-name-highlight" tabindex="0">Ayodeji Lemo<img src="img/designer_portrait.webp"
+                alt="" class="hero-name-portrait" decoding="async"></span>, a 0→1 Product Designer with 5+ years of
             experience helping startups and growing companies turn ideas into user-centered products.
+            I use Codex, Claude, and Antigravity to turn ideas into working prototypes and test interactions early.
           </p>
+          <div class="hero-actions animate-fade-up">
+            <a class="btn btn-dark" href="contact.html">Let's chat</a>
+          </div>
         </div>
       </div>
 
@@ -258,11 +263,6 @@
           </div>
         </div>
 
-        <!-- Designer portrait — absolutely positioned on top -->
-        <div class="hero-media-foreground">
-          <img src="img/designer_portrait.webp" alt="Ayodeji Lemo, Product Designer" class="designer-img"
-            decoding="async" fetchpriority="high">
-        </div>
       </div>
 
     </section>
@@ -1265,20 +1265,5 @@
   </div>
 
   <script src="js/main.js"></script>
-
-  <script>
-      // Portrait reveal — show when hovering the hero body text
-      (function () {
-        var text = document.getElementById('hero-text');
-        var hero = text && text.closest('.hero');
-        if (!text || !hero) return;
-        text.addEventListener('mouseenter', function () {
-          hero.classList.add('portrait-visible');
-        });
-        text.addEventListener('mouseleave', function () {
-          hero.classList.remove('portrait-visible');
-        });
-      })();
-  </script>
 
 </html>

@@ -376,14 +376,14 @@
 
 /* ---- Zone 1: CTA Headline ---- */
 .footer-cta {
-  padding-block: var(--space-12) var(--space-20);
+  padding-block: var(--space-8) var(--space-12);
   border-bottom: 1px solid #1e1e1e;
 }
 
 .footer-cta-inner {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-16);
+  gap: var(--space-8) var(--space-16);
   flex-wrap: wrap;
 }
 
@@ -403,7 +403,7 @@
   flex: 1 1 320px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-4);
   padding-top: var(--space-2);
 }
 
@@ -433,7 +433,7 @@
 
 /* ---- Zone 2: Polaroid Gallery ---- */
 .footer-gallery {
-  padding-top: var(--space-12);
+  padding-top: var(--space-8);
   padding-bottom: 0;
   overflow: hidden;
   border-bottom: none;
@@ -443,7 +443,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-4);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-4);
   padding-inline: var(--space-4);
 }
 
@@ -561,7 +561,7 @@
 /* ---- Zone 3: Brand + Nav ---- */
 /* Main content area */
 .footer-main {
-  padding-block: var(--space-20) var(--space-16);
+  padding-block: var(--space-12) var(--space-10);
 }
 
 
@@ -569,7 +569,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-16);
+  gap: var(--space-8) var(--space-16);
   flex-wrap: wrap;
 }
 
@@ -577,7 +577,7 @@
 .footer-brand {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--space-5);
 }
 
 .footer-avatar {
@@ -613,7 +613,7 @@
 .footer-col {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
   min-width: 100px;
 }
 
@@ -628,7 +628,7 @@
 .footer-col ul {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   list-style: none;
 }
 
@@ -670,7 +670,7 @@
 /* Bottom bar */
 .footer-bar {
   border-top: 1px solid #222222;
-  padding-block: var(--space-6);
+  padding-block: var(--space-4);
 }
 
 .footer-bar .container {
@@ -687,11 +687,11 @@
 /* ---- Footer Mobile Responsive ---- */
 @media (max-width: 768px) {
   .footer-gallery {
-    padding-top: var(--space-4);
+    padding-top: var(--space-3);
   }
 
   .footer-gallery-header {
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
   }
 
   .footer-gallery-inner {
@@ -699,8 +699,8 @@
     flex-wrap: wrap;
     overflow: visible;
     padding-inline: var(--space-2);
-    padding-bottom: var(--space-4);
-    gap: var(--space-6);
+    padding-bottom: var(--space-3);
+    gap: var(--space-4) var(--space-6);
   }
 
   .footer-card {
@@ -725,13 +725,13 @@
   }
 
   .footer-cta {
-    padding-top: var(--space-8);
-    padding-bottom: var(--space-4);
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-3);
   }
 
   .footer-cta-inner {
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
   .footer-cta-left,
@@ -745,23 +745,23 @@
   }
 
   .footer-main {
-    padding-block: var(--space-10) var(--space-8);
+    padding-block: var(--space-6);
   }
 
   .footer-body {
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-6);
+    gap: var(--space-4);
   }
 
   .footer-brand {
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
   .footer-nav {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-8);
+    gap: var(--space-5) var(--space-8);
     width: 100%;
   }
 
@@ -770,7 +770,7 @@
   }
 
   .footer-bar {
-    padding-block: var(--space-4);
+    padding-block: var(--space-3);
   }
 
   .footer-bar .container {
