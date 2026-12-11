@@ -124,8 +124,7 @@
 
   window.addEventListener('resize', dismiss, listenerOptions);
   window.addEventListener('pagehide', dismiss, listenerOptions);
-  window.addEventListener('pointerdown', dismiss, listenerOptions);
-  document.addEventListener('focusin', dismiss, listenerOptions);
+  showIntroSkip(dismiss, listeners.signal);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') dismiss();
   }, listenerOptions);

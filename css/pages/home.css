@@ -1,5 +1,9 @@
 /* Home Page Styles */
 
+#main > .section {
+  padding-block: clamp(var(--space-8), 5vw, var(--space-16));
+}
+
 /* Hero Section */
 .hero {
   padding-top: var(--space-32);

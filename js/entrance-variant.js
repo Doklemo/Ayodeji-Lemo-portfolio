@@ -1,3 +1,39 @@
+function showIntroSkip(dismiss, signal) {
+  const button = document.querySelector('.intro-skip');
+  const options = { signal };
+  button.hidden = false;
+
+  window.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') {
+      button.classList.remove('is-following');
+      return;
+    }
+    if (button.matches(':focus-visible')) return;
+
+    const width = button.offsetWidth;
+    const height = button.offsetHeight;
+    const x = event.clientX + width + 24 < innerWidth
+      ? event.clientX + 18 : Math.max(6, event.clientX - width - 12);
+    const y = event.clientY + height + 20 < innerHeight
+      ? event.clientY + 14 : Math.max(6, event.clientY - height - 10);
+    button.style.setProperty('--intro-skip-position', `translate(${x}px, ${y}px)`);
+    button.classList.add('is-following');
+  }, options);
+  window.addEventListener('pointerdown', (event) => {
+    if (!button.contains(event.target)) dismiss();
+  }, options);
+  document.addEventListener('focusin', (event) => {
+    if (event.target !== button) dismiss();
+  }, options);
+  button.addEventListener('click', (event) => {
+    dismiss();
+    if (event.detail === 0) document.querySelector('#main').focus({ preventScroll: true });
+  }, options);
+  signal.addEventListener('abort', () => {
+    button.hidden = true;
+  }, { once: true });
+}
+
 (() => {
   const navigation = performance.getEntriesByType('navigation')[0];
   if (document.hidden || location.hash || navigation?.type === 'back_forward' ||

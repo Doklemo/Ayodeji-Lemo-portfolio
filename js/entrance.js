@@ -239,8 +239,6 @@
 
   window.addEventListener('resize', resize, listenerOptions);
   window.addEventListener('pagehide', dismiss, listenerOptions);
-  window.addEventListener('pointerdown', dismiss, listenerOptions);
-  document.addEventListener('focusin', dismiss, listenerOptions);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') dismiss();
   }, listenerOptions);
@@ -254,6 +252,7 @@
     return;
   }
   entrance.hidden = false;
+  showIntroSkip(dismiss, listeners.signal);
   resize();
   const start = performance.now();
   frame = requestAnimationFrame(tick);
