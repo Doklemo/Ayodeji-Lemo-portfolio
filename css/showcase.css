@@ -29,13 +29,6 @@
 }
 
 /* Gallery */
-.visual-filters { display:flex; flex-wrap:wrap; gap:2px 22px; margin-bottom:22px; }
-.visual-filters button {
-  padding:0; min-height:42px; background:none; border:none;
-  font:500 var(--text-sm) var(--font-sans); color:var(--color-label-tertiary);
-}
-.visual-filters button:is(:hover,[aria-pressed=true]) { color:var(--color-label-primary); }
-.visual-filters [aria-pressed=true] { text-decoration:underline 3px #ffd600; text-underline-offset:8px; }
 .grid-visuals { gap:24px; }
 .grid-visuals .visual-card {
   padding:0; border:0; background:none; min-width:0;

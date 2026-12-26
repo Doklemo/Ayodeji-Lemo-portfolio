@@ -4,12 +4,10 @@
 
   const pane = document.querySelector('#ui-visuals-pane');
   const cards = [...pane.querySelectorAll('.visual-card')];
-  const filters = [...pane.querySelectorAll('.visual-filters button')];
   const dialog = document.getElementById('visuals-lightbox');
   const image = dialog.querySelector('img');
   const video = dialog.querySelector('video');
   const counter = dialog.querySelector('#visual-count');
-  let visible = cards;
   let index = 0;
 
   const clips = [...pane.querySelectorAll('video')];
@@ -34,28 +32,9 @@
   reduced.addEventListener('change', syncVideos);
   document.addEventListener('visibilitychange', syncVideos);
 
-  filters.forEach(button => button.addEventListener('click', () => {
-    if (button.getAttribute('aria-pressed') === 'true') return;
-    const before = new Map(visible.map(card => [card,card.getBoundingClientRect()]));
-    filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    const category = button.textContent;
-    cards.forEach(card => { card.hidden = category !== 'All' && card.dataset.category !== category; });
-    visible = cards.filter(card => !card.hidden);
-    syncVideos();
-    if (reduced.matches) return;
-    const after = visible.map(card => card.getBoundingClientRect());
-    visible.forEach((card,i) => {
-      const old = before.get(card);
-      const rect = after[i];
-      const from = old ? { transform:'translate(' + (old.x-rect.x) + 'px,' + (old.y-rect.y) + 'px)' }
-        : { opacity:0, transform:'translateY(12px)' };
-      card.animate([from,{opacity:1,transform:'none'}], {duration:340,easing:ease});
-    });
-  }));
-
   function display(next, opening = false) {
-    index = (next + visible.length) % visible.length;
-    const card = visible[index];
+    index = (next + cards.length) % cards.length;
+    const card = cards[index];
     const caption = card.getAttribute('aria-label');
     const isVideo = card.dataset.category === 'Motion';
     video.pause();
@@ -67,7 +46,7 @@
       video.setAttribute('aria-label', caption);
       if (!reduced.matches) video.play().catch(() => {});
     } else image.alt = caption;
-    counter.textContent = (index + 1) + ' / ' + visible.length;
+    counter.textContent = (index + 1) + ' / ' + cards.length;
     if (opening) {
       dialog.showModal();
       syncVideos();
@@ -81,7 +60,7 @@
     media.animate([{ transform:start, opacity:opening ? .85 : .35 },{transform:'none',opacity:1}],
       {duration:opening ? 350 : 180,easing:ease});
   }
-  cards.forEach(card => card.addEventListener('click', () => display(visible.indexOf(card),true)));
+  cards.forEach((card, i) => card.addEventListener('click', () => display(i, true)));
   const [prev,next] = dialog.querySelectorAll('.viewer-footer button');
   prev.addEventListener('click', () => display(index-1));
   next.addEventListener('click', () => display(index+1));
