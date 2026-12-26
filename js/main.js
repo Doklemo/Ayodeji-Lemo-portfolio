@@ -267,26 +267,37 @@ document.addEventListener('DOMContentLoaded', () => {
   /* -------------------------------------------------------
      5. Decorative footer clips stay static until playback succeeds.
      ------------------------------------------------------- */
-  const canPreview = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+  const mobilePreview = matchMedia('(hover: none), (max-width: 767px)');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.footer-card video.card-gif').forEach(clip => {
     const card = clip.closest('.footer-card');
+    let inView = false;
+    clip.muted = true;
+    clip.playsInline = true;
     const stop = () => {
       clip.pause();
       card.classList.remove('is-playing');
     };
-    function syncClip(event) {
-      const hovered = event.type === 'mouseenter' || card.matches(':hover');
-      if (canPreview.matches && !document.hidden && hovered) {
+    function syncClip() {
+      if (inView && !reduceMotion.matches && !document.hidden &&
+          (mobilePreview.matches || card.matches(':hover'))) {
         clip.play().catch(() => {});
       } else stop();
     }
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .25;
+      syncClip();
+    }, {threshold: .25}).observe(card);
     clip.addEventListener('playing', () => {
       if (!clip.paused) card.classList.add('is-playing');
     });
     card.addEventListener('mouseenter', syncClip);
-    card.addEventListener('mouseleave', stop);
+    card.addEventListener('mouseleave', syncClip);
+    // Retry from a user gesture if the browser blocked muted autoplay.
+    card.addEventListener('click', syncClip);
     document.addEventListener('visibilitychange', syncClip);
-    canPreview.addEventListener('change', syncClip);
+    mobilePreview.addEventListener('change', syncClip);
+    reduceMotion.addEventListener('change', syncClip);
   });
 
   /* -------------------------------------------------------
