@@ -94,30 +94,6 @@
   }
 }
 
-/* Elsewhere Links */
-.contact-elsewhere {
-  padding-top: var(--space-8);
-  border-top: 1px solid var(--color-separator);
-}
-
-.contact-social {
-  list-style: none;
-  display: flex;
-  gap: var(--space-6);
-  margin-top: var(--space-4);
-}
-
-.contact-social a {
-  font-size: var(--text-sm);
-  color: var(--color-label-tertiary);
-  text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-standard);
-}
-
-.contact-social a:hover {
-  color: var(--color-label-primary);
-}
-
 /* Form Card */
 .contact-form-wrap {
   background: var(--color-fill-secondary);

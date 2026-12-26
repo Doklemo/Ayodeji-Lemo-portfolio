@@ -37,15 +37,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (toggle && navLinks) {
     const siteNav = document.querySelector('body > .site-nav');
+    const desktop = matchMedia('(min-width: 768px)');
     navLinks.id ||= 'primary-links';
     toggle.setAttribute('aria-controls', navLinks.id);
     function setMenu(open) {
       toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      navLinks.inert = !open && !desktop.matches;
       navLinks.classList.toggle('is-open', open);
       siteNav.classList.toggle('menu-open', open);
     }
     toggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('is-open')));
-    navLinks.addEventListener('click', () => setMenu(false));
+    navLinks.addEventListener('click', event => {
+      if (event.target.closest('a')) setMenu(false);
+    });
     siteNav.addEventListener('keydown', event => {
       if (event.key === 'Escape' && navLinks.classList.contains('is-open')) {
         setMenu(false);
@@ -58,7 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('pointerdown', event => {
       if (navLinks.classList.contains('is-open') && !siteNav.contains(event.target)) setMenu(false);
     });
-    matchMedia('(min-width: 768px)').addEventListener('change', () => setMenu(false));
+    desktop.addEventListener('change', () => setMenu(false));
+    setMenu(false);
   }
 
   /* -------------------------------------------------------
