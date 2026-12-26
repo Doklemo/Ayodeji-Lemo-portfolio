@@ -433,22 +433,6 @@
       text-transform: uppercase; color: #aaaab1;
     }
 
-    /* ── Footer override ──────────────────────────── */
-    .site-footer { background: #050508; }
-    .footer-cta-headline, .footer-tagline { color: #fff; }
-    .footer-cta-headline br { display: block; }
-    .footer-cta-body, .footer-col label, .footer-copy {
-      color: rgba(255,255,255,0.4);
-    }
-    .footer-col a { color: rgba(255,255,255,0.45); }
-    .footer-col a:hover { color: #fff; }
-    .footer-col-label { color: rgba(255,255,255,0.2); }
-    .footer-tagline-muted { color: rgba(255,255,255,0.2); }
-    .footer-cta { border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .footer-gallery { border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .footer-main { border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .footer-bar { background: transparent; }
-
     /* ── Responsive ──────────────────────────────── */
     @media (max-width: 768px) {
       .pg-cards-grid { grid-template-columns: 1fr; max-width: 480px; }
@@ -678,7 +662,7 @@
 
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer home-footer">
 
     <!-- Zone 1: CTA Headline + Description -->
     <div class="footer-cta">
@@ -687,12 +671,12 @@
           <div class="footer-cta-left">
             <div class="footer-signature">
               <img src="img/designer_portrait.webp" alt="" width="44" height="44" loading="lazy">
-              <span>Ayodeji Lemo<small>Product designer · Lagos, Nigeria</small></span>
+              <span>Ayodeji Lemo<small>Senior product designer</small></span>
             </div>
-            <h2 class="footer-cta-headline">What are you<br> working on?</h2>
+            <h2 class="footer-cta-headline">What are you working on?</h2>
           </div>
           <div class="footer-cta-right">
-            <p class="footer-cta-body">I’m open to senior product design roles and select freelance projects. Tell me about your team or the problem you’re trying to solve.</p>
+            <p class="footer-cta-body">I’m open to senior design roles and select freelance projects. Tell me what you’d like to build.</p>
             <div class="footer-actions">
               <a href="contact?type=fulltime">Discuss a role ↗</a>
               <a href="contact?type=freelance">Start a project ↗</a>
@@ -707,56 +691,32 @@
       </div>
     </div>
 
-    <!-- Zone 2: Scattered Polaroid Cards -->
-    <div class="footer-gallery">
-      <div class="container">
-        <div class="footer-gallery-header">
-          <h2>It is not all about work</h2>
-          <svg class="curly-arrow" width="80" height="80" viewBox="0 0 100 100" fill="none"
-            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M20,20 C60,-10 90,40 50,50 C10,60 30,90 80,90" stroke="currentColor" stroke-width="3" fill="none"
-              stroke-linecap="round" />
-            <path d="M65,75 L80,90 L65,100" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </div>
-      </div>
-      <div class="footer-gallery-inner" aria-hidden="true">
-        <div class="footer-card footer-card--has-gif" style="transform: rotate(-8deg) translateY(40px);">
-          <img src="img/jujutsu.webp" alt="Jujutsu Kaisen" class="card-static" loading="lazy" decoding="async">
-          <video src="img/jjk.webm" class="card-gif" preload="none" loop muted playsinline aria-label="Jujutsu Kaisen animated"></video>
-        </div>
-        <div class="footer-card footer-card--info" style="transform: rotate(5deg) translateY(10px);">
-          <p>Lagos, Nigeria</p>
-          <p>dejilemo@gmail.com</p>
-          <p>Open to work</p>
-        </div>
-        <div class="footer-card footer-card--has-gif" style="transform: rotate(-4deg) translateY(60px);">
-          <img src="img/Demon-slayer.webp" alt="Demon Slayer" class="card-static" loading="lazy" decoding="async">
-          <video src="img/demon-slayer.webm" class="card-gif" preload="none" loop muted playsinline aria-label="Demon Slayer animated"></video>
-        </div>
-        <div class="footer-card footer-card--has-gif" style="transform: rotate(7deg) translateY(5px);">
-          <img src="img/GOW.webp" alt="God of War" class="card-static" loading="lazy" decoding="async">
-          <video src="img/gow.webm" class="card-gif" preload="none" loop muted playsinline aria-label="God of War animated"></video>
-        </div>
-        <div class="footer-card footer-card--has-gif" style="transform: rotate(3deg) translateY(50px);">
-          <img src="img/TLOU.webp" alt="The Last of Us" class="card-static" loading="lazy" decoding="async">
-          <video src="img/tlou.webm" class="card-gif" preload="none" loop muted playsinline aria-label="The Last of Us animated"></video>
-        </div>
-      </div>
-    </div>
-
-    <!-- Zone 3: Brand Tagline + Nav Columns -->
     <div class="footer-main">
       <div class="container">
         <div class="footer-body">
-          <div class="footer-brand">
-            <p class="footer-tagline">
-              Design.<br>
-              Build.<br>
-              <span class="footer-tagline-muted">Ship.</span>
-            </p>
+          <div class="footer-gallery-inner" aria-hidden="true">
+            <div class="footer-card footer-card--has-gif" style="transform: rotate(-8deg);">
+              <img src="img/jujutsu.webp" alt="Jujutsu Kaisen" class="card-static" loading="lazy" decoding="async">
+              <video src="img/jjk.webm" class="card-gif" preload="none" loop muted playsinline
+                aria-label="Jujutsu Kaisen animated"></video>
+            </div>
+            <div class="footer-card footer-card--has-gif" style="transform: rotate(-4deg);">
+              <img src="img/Demon-slayer.webp" alt="Demon Slayer" class="card-static" loading="lazy" decoding="async">
+              <video src="img/demon-slayer.webm" class="card-gif" preload="none" loop muted playsinline
+                aria-label="Demon Slayer animated"></video>
+            </div>
+            <div class="footer-card footer-card--has-gif" style="transform: rotate(7deg);">
+              <img src="img/GOW.webp" alt="God of War" class="card-static" loading="lazy" decoding="async">
+              <video src="img/gow.webm" class="card-gif" preload="none" loop muted playsinline
+                aria-label="God of War animated"></video>
+            </div>
+            <div class="footer-card footer-card--has-gif" style="transform: rotate(3deg);">
+              <img src="img/TLOU.webp" alt="The Last of Us" class="card-static" loading="lazy" decoding="async">
+              <video src="img/tlou.webm" class="card-gif" preload="none" loop muted playsinline
+                aria-label="The Last of Us animated"></video>
+            </div>
           </div>
+
           <div class="footer-nav">
             <div class="footer-col">
               <span class="footer-col-label">Navigate</span>
@@ -774,19 +734,11 @@
                 <li><a href="https://www.linkedin.com/in/lemo-ayodeji" target="_blank" rel="noopener">LinkedIn</a></li>
                 <li><a href="https://lemoayodeji.notion.site/Hi-I-m-Ayodeji-Lemo-9ca782801cff49f7b37e0bc9e91539ef"
                     target="_blank" rel="noopener">Notion</a></li>
-                <li><a href="mailto:dejilemo@gmail.com">Email</a></li>
                 <li><a href="https://github.com/Doklemo" target="_blank" rel="noopener">GitHub</a></li>
               </ul>
             </div>
-            <div class="footer-col">
-              <span class="footer-col-label">Availability</span>
-              <ul role="list">
-                <li class="footer-status"><span class="status-dot"></span>Open to work</li>
-                <li>Full-time</li>
-                <li>Freelance</li>
-              </ul>
-            </div>
           </div>
+
         </div>
       </div>
     </div>
@@ -794,7 +746,9 @@
     <!-- Zone 4: Bottom copyright bar -->
     <div class="footer-bar">
       <div class="container">
-        <p class="footer-copy">&copy; 2026 Ayodeji Lemo</p>
+        <p class="footer-copy">&copy;
+          <script>document.write(new Date().getFullYear())</script> Ayodeji Lemo
+        </p>
         <p class="footer-copy">Lagos, Nigeria <time class="footer-clock"></time></p>
         <a class="footer-top" href="#top">Back to top ↑</a>
       </div>
