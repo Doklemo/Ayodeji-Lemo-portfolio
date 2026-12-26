@@ -37,6 +37,14 @@
 .puzzle-page *::after {
   animation: none;
   transition: none;
+  will-change: auto;
+}
+
+@media (max-width:767px) {
+  .puzzle-piece { contain:layout style; }
+  @supports (overflow-clip-margin:24px) {
+    .puzzle-slice { overflow:clip; overflow-clip-margin:24px; }
+  }
 }
 
 .puzzle-progress {

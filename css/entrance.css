@@ -30,6 +30,7 @@
 }
 
 .entrance {
+  contain: strict;
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -69,6 +70,9 @@
 }
 
 .entrance-progress {
+  contain: layout style;
+  min-width: 4ch;
+  text-align: right;
   position: absolute;
   right: max(clamp(20px, 4vw, 64px), env(safe-area-inset-right));
   bottom: max(clamp(20px, 4vw, 64px), env(safe-area-inset-bottom));

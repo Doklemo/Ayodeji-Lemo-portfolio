@@ -14,14 +14,21 @@
 
   const sources = [
     ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13].map((number) => `img/mockup_${number}.webp`),
-    'img/UI visuals/Fintech.png',
-    'img/UI visuals/TaskAPP2.png',
-    'img/UI visuals/Iteration 5.png',
-    'img/UI visuals/Pet App.png',
+    'img/previews/rain-0.webp',
+    'img/previews/rain-1.webp',
+    'img/previews/rain-2.webp',
+    'img/previews/rain-3.webp',
   ];
   const loadingDuration = 3000;
   const rainSettleDuration = 320;
   const tiles = [];
+  const strips = [];
+  let decoded = 0;
+  function clearStrips() {
+    for (const strip of strips) strip.remove();
+    strips.length = 0;
+    canvas.style.visibility = '';
+  }
   let columnCount;
   let columnWidth;
   let tileWidth;
@@ -38,6 +45,7 @@
   const listenerOptions = { signal: listeners.signal };
 
   function resize() {
+    clearStrips();
     if (previousProgress === 100) {
       dismiss();
       return;
@@ -53,7 +61,49 @@
     tileHeight = tileWidth * 0.78;
   }
 
+  // Rasterise only the rows that can cross the phone screen during the intro.
+  // The final frame still uses the original canvas for the matching-card reveal.
+  function prepareStrips() {
+    const step = tileHeight + columnWidth * .16;
+    const scale = canvas.width / width;
+    const sliceWidth = Math.ceil(tileWidth * scale);
+    const travel = Math.ceil((loadingDuration / 1000 * 215 + columnCount * 23) / step) + 1;
+    const rows = Math.ceil(height / step) + travel + 2;
+    for (let col = 0; col < columnCount; col++) {
+      const strip = document.createElement('canvas');
+      strip.width = sliceWidth;
+      strip.height = Math.ceil(rows * step * scale);
+      const ctx = strip.getContext('2d');
+      if (!ctx) { clearStrips(); return; }
+      ctx.scale(scale, scale);
+      const first = col % 2 ? -2 : -travel;
+      for (let row = 0; row < rows; row++) {
+        const index = ((row + first + col * 7) % tiles.length + tiles.length) % tiles.length;
+        ctx.drawImage(tiles[index], 0, row * step, tileWidth, tileHeight);
+      }
+      Object.assign(strip.style, {
+        position:'absolute', top:first * step + 'px',
+        left:columnWidth * col + (columnWidth - tileWidth) / 2 + 'px',
+        width:strip.width / scale + 'px', height:strip.height / scale + 'px',
+        willChange:'transform'
+      });
+      strips.push(strip);
+      canvas.after(strip);
+    }
+    canvas.style.visibility = 'hidden';
+  }
+
   function drawRain(elapsed, freeze = false) {
+    if (freeze) clearStrips();
+    else if (width <= 767 && height <= 1400 && decoded === sources.length) {
+      if (!strips.length) prepareStrips();
+      if (strips.length) {
+        strips.forEach((strip, col) => {
+          strip.style.transform = 'translateY(' + columnOffset(col, elapsed) + 'px)';
+        });
+        return;
+      }
+    }
     context.clearRect(0, 0, width, height);
     const step = tileHeight + columnWidth * 0.16;
     const rowCount = Math.ceil(height / step) + 1;
@@ -77,9 +127,7 @@
     }
 
     for (let column = 0; column < columnCount; column++) {
-      const direction = column % 2 === 0 ? 1 : -1;
-      const speed = 145 + (column * 31) % 70;
-      const distance = direction * elapsed * speed / 1000 + column * 23;
+      const distance = columnOffset(column, elapsed);
       const rowsPassed = Math.floor(distance / step);
       const offset = distance - rowsPassed * step;
       const x = columnWidth * column + (columnWidth - tileWidth) / 2;
@@ -90,6 +138,7 @@
         const tileIndex = ((tileRow + column * 7) % tiles.length + tiles.length) % tiles.length;
         context.drawImage(tiles[tileIndex], x, y, tileWidth, tileHeight);
 
+        if (!freeze) continue;
         const targets = destinations.get(tiles[tileIndex].dataset.source);
         if (targets && y >= 0 && y + tileHeight <= height) {
           const cell = { image: tiles[tileIndex], x, y };
@@ -116,6 +165,11 @@
     }
   }
 
+  function columnOffset(column, elapsed) {
+    const speed = 145 + (column * 31) % 70;
+    return (column % 2 ? -1 : 1) * elapsed * speed / 1000 + column * 23;
+  }
+
   function dismiss() {
     if (finished) return;
     finished = true;
@@ -127,6 +181,7 @@
     galleryMotion?.play();
     entrance.querySelectorAll('.entrance-reveal-tile').forEach((tile) => tile.remove());
     canvas.width = canvas.height = 0;
+    clearStrips();
     tiles.length = 0;
     revealTiles.length = 0;
   }
@@ -175,6 +230,7 @@
   }
 
   function revealHomepage() {
+    document.dispatchEvent(new Event("rainreveal"));
     const timeline = { duration: 560, fill: 'both' };
     const rainFade = scene.animate({ opacity: [1, 0] }, {
       ...timeline,
@@ -234,7 +290,7 @@
       tiles.push(tile);
     }).catch(() => {
       // A missing thumbnail should never hold up the entrance.
-    });
+    }).finally(() => { decoded++; });
   }
 
   window.addEventListener('resize', resize, listenerOptions);

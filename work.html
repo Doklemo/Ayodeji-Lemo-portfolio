@@ -38,7 +38,12 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/pages/work.css">
   <!-- Custom Cursor -->
-  <link rel="stylesheet" href="css/cursor.css">
+
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/showcase.css">
+  <link rel="stylesheet" href="css/showcase-transition.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <script src="js/studio.js" defer></script>
 </head>
 
 <body>
@@ -64,7 +69,7 @@
       </ul>
     </div>
   </nav>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="section page-hero">
       <div class="container">
         <span class="text-label">Work</span>
@@ -92,679 +97,262 @@
           <div class="grid-work" id="projects">
 
             <!-- Card 1: Workskuad Payroll (Strongest commercial impact) -->
-            <article class="card" data-domain="hr">
-              <a href="work/workskuad-payroll" class="card-link" aria-label="Workskuad Payroll case study">
-                <div class="card-image-wrapper">
-                  <div class="card-image">
-                    <img src="img/Workskuad Payroll/Cover image.webp" alt="Workskuad Payroll Project Cover"
-                      loading="lazy" decoding="async">
-                  </div>
-                  <div class="card-overlay-tags">
-                    <span class="overlay-tag">HR Tech</span>
-                    <span class="overlay-tag tag-light">Fintech</span>
-                  </div>
-                  <span class="card-status-tag card-status-tag--shipped">Shipped</span>
-                  <div class="card-overlay-arrow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M5 12h14m-7-7 7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </div>
-                </div>
-                <div class="card-info">
-                  <div class="card-title-group">
-                    <h2 class="card-title">Workskuad Payroll</h2>
-                    <span class="card-separator">·</span>
-                    <p class="card-desc">Automated Payroll for SMBs</p>
-                  </div>
-                </div>
-              </a>
+            <article class="card" data-project="workskuad-payroll">
+              <div class="card-image-wrapper" style="view-transition-name: cover-workskuad-payroll">
+                <div class="card-image"><img src="img/Workskuad Payroll/Cover image.webp" alt="Workskuad Payroll Project Cover"
+                      loading="lazy" decoding="async"></div>
+                <span class="card-overlay-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="case-summary">
+                <p class="case-meta">HR tech & fintech · Web app · 2024–2025</p>
+                <h2 class="card-title"><a class="case-link" href="work/workskuad-payroll">Workskuad Payroll</a></h2>
+                <p class="card-desc">I redesigned payroll setup and salary payments for small businesses. Processing a bonus went from 45 minutes to 5.</p>
+                <p class="case-credit">Product designer · Shipped</p>
+              </div>
             </article>
 
             <!-- Card 2: KeraShopper (Strongest end-to-end product thinking) -->
-            <article class="card" data-domain="product">
-              <a href="work/kerashopper" class="card-link" aria-label="KeraShopper case study">
-                <div class="card-image-wrapper">
-                  <div class="card-image">
-                    <img src="img/Kerashopper banner.webp" alt="KeraShopper Project Cover" loading="lazy"
-                      decoding="async">
-                  </div>
-                  <div class="card-overlay-tags">
-                    <span class="overlay-tag">Product Design</span>
-                    <span class="overlay-tag tag-light">Mobile App</span>
-                  </div>
-                  <span class="card-status-tag card-status-tag--shipped">Shipped</span>
-                  <div class="card-overlay-arrow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M5 12h14m-7-7 7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </div>
-                </div>
-                <div class="card-info">
-                  <div class="card-title-group">
-                    <h2 class="card-title">KeraShopper</h2>
-                    <span class="card-separator">·</span>
-                    <p class="card-desc">Market Errand Workflow Tool</p>
-                  </div>
-                </div>
-              </a>
+            <article class="card" data-project="kerashopper">
+              <div class="card-image-wrapper" style="view-transition-name: cover-kerashopper">
+                <div class="card-image"><img src="img/Kerashopper banner.webp" alt="KeraShopper Project Cover" loading="lazy"
+                      decoding="async"></div>
+                <span class="card-overlay-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="case-summary">
+                <p class="case-meta">Commerce · Mobile PWA · 2026</p>
+                <h2 class="card-title"><a class="case-link" href="work/kerashopper">KeraShopper</a></h2>
+                <p class="card-desc">I turned a Lagos market shopper’s WhatsApp orders into a single shopping list, with purchases tracked by client.</p>
+                <p class="case-credit">Product designer · Shipped</p>
+              </div>
             </article>
 
             <!-- Card 3: Workskuad Talent (Systems thinking & collaboration) -->
-            <article class="card" data-domain="hr">
-              <a href="work/workskuad-talent" class="card-link" aria-label="Workskuad Talent case study">
-                <div class="card-image-wrapper">
-                  <div class="card-image">
-                    <img src="img/Workskuad Talent/Cover image.webp" alt="Workskuad Talent Project Cover" loading="lazy"
-                      decoding="async">
-                  </div>
-                  <div class="card-overlay-tags">
-                    <span class="overlay-tag">HR Tech</span>
-                    <span class="overlay-tag tag-light">SaaS</span>
-                  </div>
-                  <span class="card-status-tag card-status-tag--shipped">Shipped</span>
-                  <div class="card-overlay-arrow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M5 12h14m-7-7 7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </div>
-                </div>
-                <div class="card-info">
-                  <div class="card-title-group">
-                    <h2 class="card-title">Workskuad Talent</h2>
-                    <span class="card-separator">·</span>
-                    <p class="card-desc">Reimagining Talent Acquisition</p>
-                  </div>
-                </div>
-              </a>
+            <article class="card" data-project="workskuad-talent">
+              <div class="card-image-wrapper" style="view-transition-name: cover-workskuad-talent">
+                <div class="card-image"><img src="img/Workskuad Talent/Cover image.webp" alt="Workskuad Talent Project Cover" loading="lazy"
+                      decoding="async"></div>
+                <span class="card-overlay-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="case-summary">
+                <p class="case-meta">Recruitment · Web app · 2024–2025</p>
+                <h2 class="card-title"><a class="case-link" href="work/workskuad-talent">Workskuad Talent</a></h2>
+                <p class="card-desc">I connected job applications and candidate reviews so recruiters and applicants could follow the same hiring process.</p>
+                <p class="case-credit">Lead product designer · Shipped</p>
+              </div>
             </article>
 
             <!-- Card 4: Gladys AI (Shipped health tech) -->
-            <article class="card" data-domain="saas">
-              <a href="work/gladys" class="card-link" aria-label="Gladys AI case study">
-                <div class="card-image-wrapper">
-                  <div class="card-image">
-                    <img src="img/Gladys/Cover image.webp" alt="Gladys AI Project Cover" loading="lazy" decoding="async">
-                  </div>
-                  <div class="card-overlay-tags">
-                    <span class="overlay-tag">AI</span>
-                    <span class="overlay-tag tag-light">Health Tech</span>
-                  </div>
-                  <span class="card-status-tag card-status-tag--shipped">Shipped</span>
-                  <div class="card-overlay-arrow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M5 12h14m-7-7 7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </div>
-                </div>
-                <div class="card-info">
-                  <div class="card-title-group">
-                    <h2 class="card-title">Gladys AI</h2>
-                    <span class="card-separator">·</span>
-                    <p class="card-desc">AI-Powered Personalized Skincare</p>
-                  </div>
-                </div>
-              </a>
+            <article class="card" data-project="gladys">
+              <div class="card-image-wrapper" style="view-transition-name: cover-gladys">
+                <div class="card-image"><img src="img/Gladys/Cover image.webp" alt="Gladys AI Project Cover" loading="lazy" decoding="async"></div>
+                <span class="card-overlay-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="case-summary">
+                <p class="case-meta">Skincare · AI web app · 2026</p>
+                <h2 class="card-title"><a class="case-link" href="work/gladys">Gladys AI</a></h2>
+                <p class="card-desc">I designed a guided skin assessment that turns a person’s concerns and daily habits into a personalized skincare routine.</p>
+                <p class="case-credit">Product designer · Shipped</p>
+              </div>
             </article>
 
             <!-- Card 5: Mymind (Shipped mental health) -->
-            <article class="card" data-domain="hr">
-              <a href="work/mymind" class="card-link" aria-label="Mymind case study">
-                <div class="card-image-wrapper">
-                  <div class="card-image">
-                    <img src="img/mymind/Cover image.webp" alt="Mymind Project Cover" loading="lazy" decoding="async">
-                  </div>
-                  <div class="card-overlay-tags">
-                    <span class="overlay-tag">Landing Page</span>
-                    <span class="overlay-tag tag-light">Health Tech</span>
-                  </div>
-                  <span class="card-status-tag card-status-tag--shipped">Shipped</span>
-                  <div class="card-overlay-arrow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M5 12h14m-7-7 7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </div>
-                </div>
-                <div class="card-info">
-                  <div class="card-title-group">
-                    <h2 class="card-title">Mymind</h2>
-                    <span class="card-separator">·</span>
-                    <p class="card-desc">Mental Health Platform</p>
-                  </div>
-                </div>
-              </a>
+            <article class="card" data-project="mymind">
+              <div class="card-image-wrapper" style="view-transition-name: cover-mymind">
+                <div class="card-image"><img src="img/mymind/Cover image.webp" alt="Mymind Project Cover" loading="lazy" decoding="async"></div>
+                <span class="card-overlay-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="case-summary">
+                <p class="case-meta">Mental health · Web platform · 2025</p>
+                <h2 class="card-title"><a class="case-link" href="work/mymind">Mymind</a></h2>
+                <p class="card-desc">I redesigned the landing page to help people explore mental health support and decide where to start.</p>
+                <p class="case-credit">Product designer · Shipped</p>
+              </div>
             </article>
 
             <!-- Card 6: Cryptobay (Visual Exploration) -->
-            <article class="card" data-domain="fintech">
-              <a href="work/cryptobay" class="card-link" aria-label="Cryptobay case study">
-                <div class="card-image-wrapper">
-                  <div class="card-image">
-                    <img src="img/Cyptobay/Cover%20image.webp" alt="Cryptobay Project Cover" loading="lazy" decoding="async">
-                  </div>
-                  <div class="card-overlay-tags">
-                    <span class="overlay-tag">Fintech</span>
-                    <span class="overlay-tag tag-light">Mobile</span>
-                  </div>
-                  <span class="card-status-tag card-status-tag--exploration">Visual Exploration</span>
-                  <div class="card-overlay-arrow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M5 12h14m-7-7 7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </div>
-                </div>
-                <div class="card-info">
-                  <div class="card-title-group">
-                    <h2 class="card-title">Cryptobay</h2>
-                    <span class="card-separator">·</span>
-                    <p class="card-desc">Crypto Savings Experience</p>
-                  </div>
-                </div>
-              </a>
+            <article class="card" data-project="cryptobay">
+              <div class="card-image-wrapper" style="view-transition-name: cover-cryptobay">
+                <div class="card-image"><img src="img/Cyptobay/Cover%20image.webp" alt="Cryptobay Project Cover" loading="lazy" decoding="async"></div>
+                <span class="card-overlay-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="case-summary">
+                <p class="case-meta">Fintech · Mobile app · 2025</p>
+                <h2 class="card-title"><a class="case-link" href="work/cryptobay">Cryptobay</a></h2>
+                <p class="card-desc">I explored how a crypto wallet could help people build a savings habit alongside trading.</p>
+                <p class="case-credit">Product designer · Visual Exploration</p>
+              </div>
             </article>
 
             <!-- Card 7: Reliance HMO (Visual Exploration) -->
-            <article class="card" data-domain="fintech">
-              <a href="work/reliance" class="card-link" aria-label="Reliance HMO case study">
-                <div class="card-image-wrapper">
-                  <div class="card-image">
-                    <img src="img/Reliance/Header.webp" alt="Reliance Project Cover" loading="lazy" decoding="async">
-                  </div>
-                  <div class="card-overlay-tags">
-                    <span class="overlay-tag">Landing page</span>
-                    <span class="overlay-tag tag-light">Redesign</span>
-                  </div>
-                  <span class="card-status-tag card-status-tag--exploration">Visual Exploration</span>
-                  <div class="card-overlay-arrow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M5 12h14m-7-7 7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </div>
-                </div>
-                <div class="card-info">
-                  <div class="card-title-group">
-                    <h2 class="card-title">Reliance HMO</h2>
-                    <span class="card-separator">·</span>
-                    <p class="card-desc">Landing Page Visual Exploration</p>
-                  </div>
-                </div>
-              </a>
+            <article class="card" data-project="reliance">
+              <div class="card-image-wrapper" style="view-transition-name: cover-reliance">
+                <div class="card-image"><img src="img/Reliance/Header.webp" alt="Reliance Project Cover" loading="lazy" decoding="async"></div>
+                <span class="card-overlay-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="case-summary">
+                <p class="case-meta">Healthcare · Website · 2026</p>
+                <h2 class="card-title"><a class="case-link" href="work/reliance">Reliance HMO</a></h2>
+                <p class="card-desc">I reworked the landing page to make health plans easier to find and compare.</p>
+                <p class="case-credit">Product designer · Visual Exploration</p>
+              </div>
             </article>
 
             <!-- Card 8: Chain Abstraction (Visual Exploration) -->
-            <article class="card" data-domain="web3">
-              <a href="work/chain-abstraction" class="card-link" aria-label="Chain Abstraction case study">
-                <div class="card-image-wrapper">
-                  <div class="card-image">
-                    <img src="img/Chain Abstraction/Cover image.webp" alt="Chain Abstraction Project Cover" loading="lazy" decoding="async">
-                  </div>
-                  <div class="card-overlay-tags">
-                    <span class="overlay-tag">Web3</span>
-                    <span class="overlay-tag tag-light">Wallet</span>
-                  </div>
-                  <span class="card-status-tag card-status-tag--exploration">Visual Exploration</span>
-                  <div class="card-overlay-arrow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M5 12h14m-7-7 7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </div>
-                </div>
-                <div class="card-info">
-                  <div class="card-title-group">
-                    <h2 class="card-title">Chain Abstraction</h2>
-                    <span class="card-separator">·</span>
-                    <p class="card-desc"> Multi-Chain Web3 Payments</p>
-                  </div>
-                </div>
-              </a>
+            <article class="card" data-project="chain-abstraction">
+              <div class="card-image-wrapper" style="view-transition-name: cover-chain-abstraction">
+                <div class="card-image"><img src="img/Chain Abstraction/Cover image.webp" alt="Chain Abstraction Project Cover" loading="lazy" decoding="async"></div>
+                <span class="card-overlay-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="case-summary">
+                <p class="case-meta">Web3 · Web app · 2025</p>
+                <h2 class="card-title"><a class="case-link" href="work/chain-abstraction">Chain Abstraction</a></h2>
+                <p class="card-desc">I explored a payment flow that lets people send funds across blockchains without switching networks by hand.</p>
+                <p class="case-credit">UI/UX designer · Visual Exploration</p>
+              </div>
             </article>
           </div>
         </div>
 
         <!-- UI Visuals Pane -->
         <div id="ui-visuals-pane" class="tab-panel" role="tabpanel" aria-labelledby="tab-ui-visuals">
+          <div class="visual-filters" role="group" aria-label="Filter UI visuals">
+            <button type="button" aria-pressed="true">All</button>
+            <button type="button" aria-pressed="false">Mobile</button>
+            <button type="button" aria-pressed="false">Web</button>
+            <button type="button" aria-pressed="false">Dashboards</button>
+            <button type="button" aria-pressed="false">Motion</button>
+          </div>
           <div class="grid-visuals">
 
             <!-- Visual 1: Moneva Fintech Landing & Mobile UI -->
-            <article class="visual-card" data-src="img/UI visuals/MonevaP.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/MonevaP.png" alt="Moneva Fintech Banking and Mobile App Showcase UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Web" data-src="img/UI visuals/MonevaP.png" aria-haspopup="dialog" aria-label="Moneva · Banking website">
+              <img width="1200" height="930" src="img/UI visuals/MonevaP.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 2: Explore 1 -->
-            <article class="visual-card" data-src="img/UI visuals/Explore 1.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/Explore 1.png" alt="Travel Adventure Planning Mobile App UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Mobile" data-src="img/UI visuals/Explore 1.png" aria-haspopup="dialog" aria-label="Explore · Trip planner">
+              <img width="1440" height="943" src="img/UI visuals/Explore 1.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 2: Explore 2 -->
-            <article class="visual-card" data-src="img/UI visuals/Explore 2.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/Explore 2.png" alt="Travel Destination Discovery and Carousel Mobile UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Mobile" data-src="img/UI visuals/Explore 2.png" aria-haspopup="dialog" aria-label="Explore · Destinations">
+              <img width="1440" height="943" src="img/UI visuals/Explore 2.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 3: Explore 3 -->
-            <article class="visual-card" data-src="img/UI visuals/Explore 3.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/Explore 3.png" alt="Interactive 3D Globe and AI Travel Planner Mobile UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Mobile" data-src="img/UI visuals/Explore 3.png" aria-haspopup="dialog" aria-label="Explore · Globe view">
+              <img width="1440" height="943" src="img/UI visuals/Explore 3.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 4: Explore 4 -->
-            <article class="visual-card" data-src="img/UI visuals/Explore 4.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/Explore 4.png" alt="Location Details and Visit Plan Estimate Mobile UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Mobile" data-src="img/UI visuals/Explore 4.png" aria-haspopup="dialog" aria-label="Explore · Trip estimate">
+              <img width="1440" height="943" src="img/UI visuals/Explore 4.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 5: Real Estate 1 -->
-            <article class="visual-card" data-src="img/UI visuals/Real Estate1.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/Real Estate1.png" alt="Real Estate Onboarding and Property Listings Mobile UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Mobile" data-src="img/UI visuals/Real Estate1.png" aria-haspopup="dialog" aria-label="Property search">
+              <img width="1440" height="1350" src="img/UI visuals/Real Estate1.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 6: Real Estate 2 -->
-            <article class="visual-card" data-src="img/UI visuals/Real Estate2.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/Real Estate2.png" alt="Real Estate Map View and Property Details Mobile UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Mobile" data-src="img/UI visuals/Real Estate2.png" aria-haspopup="dialog" aria-label="Property map">
+              <img width="1440" height="1350" src="img/UI visuals/Real Estate2.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 7: Task App 1 -->
-            <article class="visual-card" data-src="img/UI visuals/TaskAPP1.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/TaskAPP1.png" alt="Task Management and Project Overview Mobile UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Dashboards" data-src="img/UI visuals/TaskAPP1.png" aria-haspopup="dialog" aria-label="Task overview">
+              <img width="1440" height="1130" src="img/UI visuals/TaskAPP1.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 8: Task App 2 -->
-            <article class="visual-card" data-src="img/UI visuals/TaskAPP2.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/TaskAPP2.png" alt="Calendar Schedule and Create Task Modal Mobile UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Mobile" data-src="img/UI visuals/TaskAPP2.png" aria-haspopup="dialog" aria-label="Calendar and task creation">
+              <img width="1440" height="1130" src="img/UI visuals/TaskAPP2.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 9: Fintech -->
-            <article class="visual-card" data-src="img/UI visuals/Fintech.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/Fintech.png" alt="Multi-screen Fintech Mobile App UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Dashboards" data-src="img/UI visuals/Fintech.png" aria-haspopup="dialog" aria-label="Spending overview">
+              <img width="1446" height="1108" src="img/UI visuals/Fintech.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 10: Fintech LPV Video -->
-            <article class="visual-card" data-src="img/UI visuals/Fintech LPV 2026-07-13 at 12.46.36.mp4" data-type="video">
-              <div class="visual-card-image-wrapper visual-card-image-wrapper--video">
-                <video src="img/UI visuals/Fintech LPV 2026-07-13 at 12.46.36.mp4" loop muted playsinline preload="none" class="visual-img"></video>
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Motion" data-src="img/UI visuals/Fintech LPV 2026-07-13 at 12.46.36.mp4" aria-haspopup="dialog" aria-label="Fintech · Landing page walkthrough">
+              <video src="img/UI visuals/Fintech LPV 2026-07-13 at 12.46.36.mp4" muted loop playsinline preload="none" class="visual-img"></video>
+            </button>
 
             <!-- Visual 11 -->
-            <article class="visual-card" data-src="img/UI visuals/Desktop - 770.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/Desktop - 770.png" alt="SaaS Admin Dashboard UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Web" data-src="img/UI visuals/Desktop - 770.png" aria-haspopup="dialog" aria-label="Innovfarm · Field view">
+              <img width="1440" height="850" src="img/UI visuals/Desktop - 770.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 12 -->
-            <article class="visual-card" data-src="img/UI visuals/Desktop - 777.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/Desktop - 777.png" alt="Fintech Web Interface UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Web" data-src="img/UI visuals/Desktop - 777.png" aria-haspopup="dialog" aria-label="Innovfarm · Crops">
+              <img width="1440" height="850" src="img/UI visuals/Desktop - 777.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 13 -->
-            <article class="visual-card" data-src="img/UI visuals/UI .png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/UI .png" alt="Creative Agency Platform UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Web" data-src="img/UI visuals/UI .png" aria-haspopup="dialog" aria-label="Innovfarm · Homepage">
+              <img width="1440" height="850" src="img/UI visuals/UI .png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 14 -->
-            <article class="visual-card" data-src="img/UI visuals/Pet App.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/Pet App.png" alt="Pet Adoption App UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Mobile" data-src="img/UI visuals/Pet App.png" aria-haspopup="dialog" aria-label="Pet adoption">
+              <img width="1440" height="876" src="img/UI visuals/Pet App.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 15 -->
-            <article class="visual-card" data-src="img/UI visuals/A.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/A.png" alt="Smart Home Controller UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Web" data-src="img/UI visuals/A.png" aria-haspopup="dialog" aria-label="Innovfarm · Our story">
+              <img width="1440" height="875" src="img/UI visuals/A.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 16 -->
-            <article class="visual-card" data-src="img/UI visuals/b.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/b.png" alt="Crypto Portfolio Tracker UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Web" data-src="img/UI visuals/b.png" aria-haspopup="dialog" aria-label="Innovfarm · Impact">
+              <img width="1440" height="875" src="img/UI visuals/b.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 17 -->
-            <article class="visual-card" data-src="img/UI visuals/c.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/c.png" alt="Task Management App UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Web" data-src="img/UI visuals/c.png" aria-haspopup="dialog" aria-label="Innovfarm · About">
+              <img width="1440" height="875" src="img/UI visuals/c.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 18 -->
-            <article class="visual-card" data-src="img/UI visuals/d.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/d.png" alt="E-learning Student Portal UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Web" data-src="img/UI visuals/d.png" aria-haspopup="dialog" aria-label="Innovfarm · Services">
+              <img width="1440" height="875" src="img/UI visuals/d.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 19 -->
-            <article class="visual-card" data-src="img/UI visuals/e.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/e.png" alt="Flight Booking Engine UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Dashboards" data-src="img/UI visuals/e.png" aria-haspopup="dialog" aria-label="Card spending">
+              <img width="1440" height="875" src="img/UI visuals/e.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 20 -->
-            <article class="visual-card" data-src="img/UI visuals/f.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/f.png" alt="Fitness Tracking App UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Mobile" data-src="img/UI visuals/f.png" aria-haspopup="dialog" aria-label="Community onboarding">
+              <img width="1440" height="875" src="img/UI visuals/f.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 21 -->
-            <article class="visual-card" data-src="img/UI visuals/g.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/g.png" alt="Recipe Finder UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Mobile" data-src="img/UI visuals/g.png" aria-haspopup="dialog" aria-label="Profile setup">
+              <img width="1440" height="875" src="img/UI visuals/g.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 22 -->
-            <article class="visual-card" data-src="img/UI visuals/h.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/h.png" alt="Music Streaming Player UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Mobile" data-src="img/UI visuals/h.png" aria-haspopup="dialog" aria-label="Money transfers">
+              <img width="1440" height="875" src="img/UI visuals/h.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 23 -->
-            <article class="visual-card" data-src="img/UI visuals/Iteration 5.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/Iteration 5.png" alt="Iteration 5 UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Dashboards" data-src="img/UI visuals/Iteration 5.png" aria-haspopup="dialog" aria-label="Analytics · Overview">
+              <img width="1440" height="1282" src="img/UI visuals/Iteration 5.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 24 -->
-            <article class="visual-card" data-src="img/UI visuals/Iteration 6.png">
-              <div class="visual-card-image-wrapper">
-                <img src="img/UI visuals/Iteration 6.png" alt="Iteration 6 UI Visual" loading="lazy" decoding="async" class="visual-img">
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Dashboards" data-src="img/UI visuals/Iteration 6.png" aria-haspopup="dialog" aria-label="Analytics · Reports">
+              <img width="1440" height="1282" src="img/UI visuals/Iteration 6.png" loading="lazy" decoding="async" class="visual-img" alt="">
+            </button>
 
             <!-- Visual 25: Loop Visuals Video -->
-            <article class="visual-card" data-src="img/UI visuals/Visuals.mp4" data-type="video">
-              <div class="visual-card-image-wrapper visual-card-image-wrapper--video">
-                <video src="img/UI visuals/Visuals.mp4" loop muted playsinline preload="none" class="visual-img"></video>
-                <div class="visual-card-overlay">
-                  <span class="visual-zoom-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </article>
+            <button type="button" class="visual-card" data-category="Motion" data-src="img/UI visuals/Visuals.mp4" aria-haspopup="dialog" aria-label="Interface reel">
+              <video src="img/UI visuals/Visuals.mp4" muted loop playsinline preload="none" class="visual-img"></video>
+            </button>
 
           </div>
         </div>
@@ -777,153 +365,93 @@
         
         <!-- Header & Description Stacked on Top -->
         <div class="experimental-header">
-          <h2 class="experimental-title">Projects<br>built using AI.</h2>
-          <p class="experimental-desc">
-            Exploring how AI can accelerate product thinking, prototyping, and development. These projects were
-            designed and built using tools like Antigravity, Cursor, and Claude Code—combining design, systems
-            thinking, and AI-assisted workflows to turn ideas into functional experiences faster.
-          </p>
+          <h2 class="experimental-title" id="builds-title">Things I’ve built</h2>
+          <p class="experimental-desc">I use AI to build apps and Figma plugins. Try a small demo here or open the full project.</p>
         </div>
 
         <!-- Sub-section Tabs -->
         <div class="tabs-container" style="margin-bottom: var(--space-8);">
           <div class="tab-list" role="tablist" aria-label="AI Project Sub-sections">
-            <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="ai-products-pane" id="tab-ai-products">Products &amp; Tools</button>
-            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="ai-landing-pane" id="tab-ai-landing">Landing Pages</button>
+            <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="ai-products-pane" id="tab-ai-products" data-builds="products-tools">Products &amp; Tools</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="ai-landing-pane" id="tab-ai-landing" data-builds="landing-pages">Landing Pages</button>
           </div>
         </div>
 
         <!-- Tab Panel 1: Products & Tools (Bento Grid) -->
         <div id="ai-products-pane" class="tab-panel active" role="tabpanel" aria-labelledby="tab-ai-products">
-          <div class="bento-grid">
-
-            <!-- Card 1: YourTour (Featured Wide Card) -->
-            <a href="https://your-tour-go.vercel.app/" target="_blank" rel="noopener" class="bento-card bento-card--wide">
-              <div class="bento-card-inner">
-                <div class="bento-card-media">
-                  <img src="img/YourTour app.png" alt="YourTour app preview" loading="lazy" />
-                </div>
-                <div class="bento-card-body">
-                  <div class="bento-card-header-row">
-                    <h3 class="bento-card-title">YourTour</h3>
-                  </div>
-                  <p class="bento-card-desc">An interactive travel discovery and vacation-planning platform.</p>
-                  <div class="bento-card-footer">
-                    <span class="bento-card-tags">Web App / AI / Codex</span>
-                    <span class="btn-view">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-                  </div>
-                </div>
+          <div class="build-grid">
+            <article class="build-card">
+              <a href="https://your-tour-go.vercel.app/" target="_blank" rel="noopener" aria-label="Open YourTour in a new tab"><img loading="lazy" src="img/previews/yourtour.webp" alt=""></a>
+              <div class="build-meta">Travel app<span aria-hidden="true">·</span>Codex</div>
+              <h3>YourTour</h3>
+              <p>Plan a day around the places you want to visit.</p>
+              <div class="build-links">
+                <button type="button" data-demo="0" aria-haspopup="dialog" aria-label="Try demo for YourTour" hidden>Try demo</button>
+                <a href="https://your-tour-go.vercel.app/" target="_blank" rel="noopener">Open app ↗</a>
               </div>
-            </a>
-
-            <!-- Card 2: Dividing App -->
-            <a href="https://dividing.vercel.app/" target="_blank" rel="noopener" class="bento-card">
-              <div class="bento-card-inner">
-                <div class="bento-card-media">
-                  <img src="img/dividing-app-banner.png" alt="Dividing App preview" loading="lazy" />
-                </div>
-                <div class="bento-card-body">
-                  <div class="bento-card-header-row">
-                    <h3 class="bento-card-title">Dividing App</h3>
-                  </div>
-                  <p class="bento-card-desc">Deeply understand scripture through AI-powered contextual, theological, and scholarly insights.</p>
-                  <div class="bento-card-footer">
-                    <span class="bento-card-tags">Progressive Web App / AI / Antigravity</span>
-                    <span class="btn-view">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-                  </div>
-                </div>
+            </article>
+            <article class="build-card">
+              <a href="https://dividing.vercel.app/" target="_blank" rel="noopener" aria-label="Open Dividing App in a new tab"><img loading="lazy" src="img/dividing-app-banner.png" alt=""></a>
+              <div class="build-meta">Bible study app<span aria-hidden="true">·</span>Antigravity</div>
+              <h3>Dividing App</h3>
+              <p>Read a passage alongside its historical context and key themes.</p>
+              <div class="build-links">
+                <button type="button" data-demo="1" aria-haspopup="dialog" aria-label="Try demo for Dividing App" hidden>Try demo</button>
+                <a href="https://dividing.vercel.app/" target="_blank" rel="noopener">Open app ↗</a>
               </div>
-            </a>
-
-            <!-- Card 3: KeraShopper App -->
-            <a href="work/kerashopper" class="bento-card">
-              <div class="bento-card-inner">
-                <div class="bento-card-media">
-                  <img src="img/Kerashopper banner.webp" alt="KeraShopper App preview" loading="lazy" />
-                </div>
-                <div class="bento-card-body">
-                  <div class="bento-card-header-row">
-                    <h3 class="bento-card-title">KeraShopper App</h3>
-                  </div>
-                  <p class="bento-card-desc">Mobile-first assistant streamlining workflows for professional market errand runners in Lagos.</p>
-                  <div class="bento-card-footer">
-                    <span class="bento-card-tags">Progressive Web App / AI / Antigravity / Claude</span>
-                    <span class="btn-view">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-                  </div>
-                </div>
+            </article>
+            <article class="build-card">
+              <a href="https://kera-shopper.vercel.app/" target="_blank" rel="noopener" aria-label="Open KeraShopper in a new tab"><img loading="lazy" src="img/Kerashopper banner.webp" alt=""></a>
+              <div class="build-meta">Shopping app<span aria-hidden="true">·</span>Antigravity &amp; Claude</div>
+              <h3>KeraShopper</h3>
+              <p>Combine customer orders into one checklist for a trip to the market.</p>
+              <div class="build-links">
+                <button type="button" data-demo="2" aria-haspopup="dialog" aria-label="Try demo for KeraShopper" hidden>Try demo</button>
+                <a href="https://kera-shopper.vercel.app/" target="_blank" rel="noopener">Open app ↗</a>
               </div>
-            </a>
-
-            <!-- Card 4: PatternForge -->
-            <a href="https://www.figma.com/community/plugin/1603832508473445650/patternforge?q_id=1abc5f2e-1057-4cb1-a06c-9993dff2ad2d" target="_blank" rel="noopener" class="bento-card">
-              <div class="bento-card-inner">
-                <div class="bento-card-media">
-                  <img src="img/patternforge-banner.png" alt="PatternForge plugin preview" loading="lazy" />
-                </div>
-                <div class="bento-card-body">
-                  <div class="bento-card-header-row">
-                    <h3 class="bento-card-title">PatternForge</h3>
-                  </div>
-                  <p class="bento-card-desc">Figma plugin to generate beautiful, seamless SVG patterns using AI prompt instructions.</p>
-                  <div class="bento-card-footer">
-                    <span class="bento-card-tags">Figma plugin / AI / Antigravity / Claude</span>
-                    <span class="btn-view">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-                  </div>
-                </div>
+            </article>
+            <article class="build-card">
+              <a href="https://www.figma.com/community/plugin/1603832508473445650/patternforge?q_id=1abc5f2e-1057-4cb1-a06c-9993dff2ad2d" target="_blank" rel="noopener" aria-label="Open PatternForge in a new tab"><img loading="lazy" src="img/patternforge-banner.png" alt=""></a>
+              <div class="build-meta">Figma plugin<span aria-hidden="true">·</span>Antigravity &amp; Claude</div>
+              <h3>PatternForge</h3>
+              <p>Create seamless SVG patterns from a prompt.</p>
+              <div class="build-links">
+                <button type="button" data-demo="3" aria-haspopup="dialog" aria-label="Try demo for PatternForge" hidden>Try demo</button>
+                <a href="https://www.figma.com/community/plugin/1603832508473445650/patternforge?q_id=1abc5f2e-1057-4cb1-a06c-9993dff2ad2d" target="_blank" rel="noopener">View plugin ↗</a>
               </div>
-            </a>
-
-            <!-- Card 5: Chromaflow -->
-            <a href="https://www.figma.com/community/plugin/1594832100065863445/chromaflow" target="_blank" rel="noopener" class="bento-card">
-              <div class="bento-card-inner">
-                <div class="bento-card-media">
-                  <img src="img/chromaflow-banner.png" alt="Chromaflow plugin preview" loading="lazy" />
-                </div>
-                <div class="bento-card-body">
-                  <div class="bento-card-header-row">
-                    <h3 class="bento-card-title">Chromaflow</h3>
-                  </div>
-                  <p class="bento-card-desc">Dynamic Figma plugin for creating and applying cohesive color palettes and custom design systems.</p>
-                  <div class="bento-card-footer">
-                    <span class="bento-card-tags">Figma plugin / AI / Antigravity</span>
-                    <span class="btn-view">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-                  </div>
-                </div>
+            </article>
+            <article class="build-card">
+              <a href="https://www.figma.com/community/plugin/1594832100065863445/chromaflow" target="_blank" rel="noopener" aria-label="Open Chromaflow in a new tab"><img loading="lazy" src="img/chromaflow-banner.png" alt=""></a>
+              <div class="build-meta">Figma plugin<span aria-hidden="true">·</span>Antigravity</div>
+              <h3>Chromaflow</h3>
+              <p>Build a colour palette and apply it to a design system.</p>
+              <div class="build-links">
+                <button type="button" data-demo="4" aria-haspopup="dialog" aria-label="Try demo for Chromaflow" hidden>Try demo</button>
+                <a href="https://www.figma.com/community/plugin/1594832100065863445/chromaflow" target="_blank" rel="noopener">View plugin ↗</a>
               </div>
-            </a>
-
-            <!-- Card 6: Button Styler -->
-            <a href="https://www.figma.com/community/plugin/1527976474695400265/button-styler" target="_blank" rel="noopener" class="bento-card">
-              <div class="bento-card-inner">
-                <div class="bento-card-media">
-                  <img src="img/button-styler-banner.png" alt="Button Styler plugin preview" loading="lazy" />
-                </div>
-                <div class="bento-card-body">
-                  <div class="bento-card-header-row">
-                    <h3 class="bento-card-title">Button Styler</h3>
-                  </div>
-                  <p class="bento-card-desc">Figma plugin automating button creation, state styling, and design token mapping.</p>
-                  <div class="bento-card-footer">
-                    <span class="bento-card-tags">Figma plugin / AI / Cursor / Gemini</span>
-                    <span class="btn-view">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-                  </div>
-                </div>
+            </article>
+            <article class="build-card">
+              <a href="https://www.figma.com/community/plugin/1527976474695400265/button-styler" target="_blank" rel="noopener" aria-label="Open Button Styler in a new tab"><img loading="lazy" src="img/button-styler-banner.png" alt=""></a>
+              <div class="build-meta">Figma plugin<span aria-hidden="true">·</span>Cursor &amp; Gemini</div>
+              <h3>Button Styler</h3>
+              <p>Style buttons, define their states and connect design tokens.</p>
+              <div class="build-links">
+                <button type="button" data-demo="5" aria-haspopup="dialog" aria-label="Try demo for Button Styler" hidden>Try demo</button>
+                <a href="https://www.figma.com/community/plugin/1527976474695400265/button-styler" target="_blank" rel="noopener">View plugin ↗</a>
               </div>
-            </a>
-
+            </article>
           </div>
         </div>
 
-        <!-- Tab Panel 2: Landing Pages (Standard Grid) -->
         <div id="ai-landing-pane" class="tab-panel" role="tabpanel" aria-labelledby="tab-ai-landing">
           <div class="grid-work">
 
             <!-- Landing Page Card 1: Moneva -->
             <article class="card">
-              <a href="https://moneva-xi.vercel.app/" target="_blank" rel="noopener" class="card-link" aria-label="Moneva landing page">
+              <a href="https://moneva-xi.vercel.app/" target="_blank" rel="noopener" class="card-link">
                 <div class="card-image-wrapper">
                   <div class="card-image">
-                    <img src="img/MonevaHero.png" alt="Moneva Landing Page" loading="lazy" decoding="async">
+                    <img src="img/previews/moneva.webp" alt="Moneva Landing Page" loading="lazy" decoding="async">
                   </div>
                   <div class="card-overlay-tags">
                     <span class="overlay-tag">Landing Page</span>
@@ -944,10 +472,10 @@
 
             <!-- Landing Page Card 2: Aeris -->
             <article class="card">
-              <a href="https://aeris-kappa-nine.vercel.app/" target="_blank" rel="noopener" class="card-link" aria-label="Aeris landing page">
+              <a href="https://aeris-kappa-nine.vercel.app/" target="_blank" rel="noopener" class="card-link">
                 <div class="card-image-wrapper">
                   <div class="card-image">
-                    <img src="img/Aeris Landing page.png" alt="Aeris Landing Page" loading="lazy" decoding="async">
+                    <img src="img/previews/aeris.webp" alt="Aeris Landing Page" loading="lazy" decoding="async">
                   </div>
                   <div class="card-overlay-tags">
                     <span class="overlay-tag">Landing Page</span>
@@ -968,10 +496,10 @@
 
             <!-- Landing Page Card 2: Innovfarm -->
             <article class="card">
-              <a href="https://innovfarm.vercel.app/" target="_blank" rel="noopener" class="card-link" aria-label="Innovfarm landing page">
+              <a href="https://innovfarm.vercel.app/" target="_blank" rel="noopener" class="card-link">
                 <div class="card-image-wrapper">
                   <div class="card-image">
-                    <img src="img/Innovfarm.png" alt="Innovfarm Landing Page" loading="lazy" decoding="async">
+                    <img src="img/previews/innovfarm.webp" alt="Innovfarm Landing Page" loading="lazy" decoding="async">
                   </div>
                   <div class="card-overlay-tags">
                     <span class="overlay-tag">Landing Page</span>
@@ -992,10 +520,10 @@
 
             <!-- Landing Page Card 3: mymind -->
             <article class="card">
-              <a href="https://mymind-landing-page.vercel.app/" target="_blank" rel="noopener" class="card-link" aria-label="mymind landing page">
+              <a href="https://mymind-landing-page.vercel.app/" target="_blank" rel="noopener" class="card-link">
                 <div class="card-image-wrapper">
                   <div class="card-image">
-                    <img src="img/mymindlp.png" alt="mymind Landing Page" loading="lazy" decoding="async">
+                    <img src="img/previews/mymind.webp" alt="mymind Landing Page" loading="lazy" decoding="async">
                   </div>
                   <div class="card-overlay-tags">
                     <span class="overlay-tag">Landing Page</span>
@@ -1019,6 +547,14 @@
       </div>
     </section>
   </main>
+  <dialog class="demo-window" aria-labelledby="demo-title">
+    <div class="demo-head"><div><span class="text-label">Interactive sample</span><h2 id="demo-title"></h2></div><button type="button" aria-label="Close demo">×</button></div>
+    <div class="demo-body"></div>
+    <div class="demo-footer">
+      <button class="demo-reset" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7"/></svg>Reset</button>
+
+    </div>
+  </dialog>
   <footer class="site-footer">
 
     <!-- Zone 1: CTA Headline + Description -->
@@ -1026,13 +562,23 @@
       <div class="container">
         <div class="footer-cta-inner">
           <div class="footer-cta-left">
-            <h2 class="footer-cta-headline">Got a project<br>in mind?<br>Let's talk.</h2>
+            <div class="footer-signature">
+              <img src="img/designer_portrait.webp" alt="" width="44" height="44" loading="lazy">
+              <span>Ayodeji Lemo<small>Product designer · Lagos, Nigeria</small></span>
+            </div>
+            <h2 class="footer-cta-headline">What are you<br> working on?</h2>
           </div>
           <div class="footer-cta-right">
-            <p class="footer-cta-body">I'm currently open to senior product design roles and select freelance
-              opportunities. I work closely with product and engineering teams to ship experiences that make a real
-              difference — and I'd love to hear about what you're building.</p>
-            <a href="contact" class="footer-cta-link">Send me a message →</a>
+            <p class="footer-cta-body">I’m open to senior product design roles and select freelance projects. Tell me about your team or the problem you’re trying to solve.</p>
+            <div class="footer-actions">
+              <a href="contact?type=fulltime">Discuss a role ↗</a>
+              <a href="contact?type=freelance">Start a project ↗</a>
+              <a href="contact?type=collab">Collaborate ↗</a>
+            </div>
+            <div class="footer-email">
+              <a href="mailto:dejilemo@gmail.com">dejilemo@gmail.com</a>
+              <button type="button" hidden aria-live="polite">Copy email</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1042,7 +588,7 @@
     <div class="footer-gallery">
       <div class="container">
         <div class="footer-gallery-header">
-          <h3>It is not all about work</h3>
+          <h2>It is not all about work</h2>
           <svg class="curly-arrow" width="80" height="80" viewBox="0 0 100 100" fill="none"
             xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M20,20 C60,-10 90,40 50,50 C10,60 30,90 80,90" stroke="currentColor" stroke-width="3" fill="none"
@@ -1055,7 +601,7 @@
       <div class="footer-gallery-inner" aria-hidden="true">
         <div class="footer-card footer-card--has-gif" style="transform: rotate(-8deg) translateY(40px);">
           <img src="img/jujutsu.webp" alt="Jujutsu Kaisen" class="card-static" loading="lazy" decoding="async">
-          <video src="img/jjk.webm" class="card-gif" autoplay loop muted playsinline aria-label="Jujutsu Kaisen animated"></video>
+          <video src="img/jjk.webm" class="card-gif" preload="none" loop muted playsinline aria-label="Jujutsu Kaisen animated"></video>
         </div>
         <div class="footer-card footer-card--info" style="transform: rotate(5deg) translateY(10px);">
           <p>Lagos, Nigeria</p>
@@ -1064,15 +610,15 @@
         </div>
         <div class="footer-card footer-card--has-gif" style="transform: rotate(-4deg) translateY(60px);">
           <img src="img/Demon-slayer.webp" alt="Demon Slayer" class="card-static" loading="lazy" decoding="async">
-          <video src="img/demon-slayer.webm" class="card-gif" autoplay loop muted playsinline aria-label="Demon Slayer animated"></video>
+          <video src="img/demon-slayer.webm" class="card-gif" preload="none" loop muted playsinline aria-label="Demon Slayer animated"></video>
         </div>
         <div class="footer-card footer-card--has-gif" style="transform: rotate(7deg) translateY(5px);">
           <img src="img/GOW.webp" alt="God of War" class="card-static" loading="lazy" decoding="async">
-          <video src="img/gow.webm" class="card-gif" autoplay loop muted playsinline aria-label="God of War animated"></video>
+          <video src="img/gow.webm" class="card-gif" preload="none" loop muted playsinline aria-label="God of War animated"></video>
         </div>
         <div class="footer-card footer-card--has-gif" style="transform: rotate(3deg) translateY(50px);">
           <img src="img/TLOU.webp" alt="The Last of Us" class="card-static" loading="lazy" decoding="async">
-          <video src="img/tlou.webm" class="card-gif" autoplay loop muted playsinline aria-label="The Last of Us animated"></video>
+          <video src="img/tlou.webm" class="card-gif" preload="none" loop muted playsinline aria-label="The Last of Us animated"></video>
         </div>
       </div>
     </div>
@@ -1132,20 +678,27 @@
     <div class="footer-bar">
       <div class="container">
         <p class="footer-copy">&copy; 2026 Ayodeji Lemo</p>
-        <p class="footer-copy">Product Designer · Lagos, Nigeria</p>
+        <p class="footer-copy">Lagos, Nigeria <time class="footer-clock"></time></p>
+        <a class="footer-top" href="#top">Back to top ↑</a>
       </div>
     </div>
 
   </footer>
 
   <!-- Lightbox Modal -->
-  <dialog id="visuals-lightbox" class="lightbox-dialog">
+  <dialog id="visuals-lightbox" class="lightbox-dialog" aria-label="UI visual preview">
     <div class="lightbox-content">
-      <button class="lightbox-close" aria-label="Close lightbox">&times;</button>
-      <img src="" alt="" class="lightbox-image" style="display: none;">
-      <video src="" autoplay loop muted controls playsinline class="lightbox-video" style="display: none;"></video>
+      <button type="button" class="lightbox-close" aria-label="Close preview">×</button>
+      <img alt="" class="lightbox-image" hidden>
+      <video loop muted controls playsinline class="lightbox-video" hidden></video>
+      <div class="viewer-footer">
+        <span id="visual-count" aria-live="polite"></span>
+        <button type="button" aria-label="Previous visual">←</button>
+        <button type="button" aria-label="Next visual">→</button>
+      </div>
     </div>
   </dialog>
+  <script src="js/showcase.js" defer></script>
 
   <script src="js/main.js" defer></script>
 </body>

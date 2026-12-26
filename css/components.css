@@ -198,7 +198,7 @@
 }
 
 .card-separator {
-  color: var(--color-label-quaternary);
+  color: var(--color-label-tertiary);
   font-weight: var(--weight-medium);
 }
 
@@ -565,6 +565,11 @@ textarea {
   user-select: none;
 }
 
+.tab-btn:focus-visible {
+  outline: 2px solid var(--color-label-primary);
+  outline-offset: 2px;
+}
+
 .tab-btn:hover {
   color: var(--color-label-primary);
 }
@@ -582,7 +587,17 @@ textarea {
 
 .tab-panel.active {
   display: block;
-  animation: fadeIn var(--duration-slow) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tab-btn { transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, scale 140ms ease; }
+  .tab-btn:active { scale: .97; }
+  .tab-panel.active.tab-enter { animation: tab-in 260ms var(--ease-out); }
+  @keyframes tab-in { from { opacity: .3; transform: translateY(5px); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-btn { transition: none; }
 }
 
 @keyframes fadeIn {
@@ -838,9 +853,10 @@ textarea {
 
 .cs-status-badge--shipped {
   background: rgba(29, 150, 85, 0.1);
-  color: var(--color-success);
+  color: #13693e;
 }
 
+[data-theme=dark] .cs-status-badge--shipped { color:#79dba5; }
 .cs-status-badge--shipped::before {
   background: var(--color-success);
 }
@@ -856,7 +872,7 @@ textarea {
 
 .cs-status-badge--exploration {
   background: rgba(174, 174, 178, 0.15);
-  color: var(--color-label-tertiary);
+  color: var(--color-label-secondary);
 }
 
 .cs-status-badge--exploration::before {
@@ -925,7 +941,7 @@ textarea {
   font-weight: var(--weight-medium);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-label-quaternary);
+  color: var(--color-label-tertiary);
 }
 
 .cs-team-item-value {
@@ -955,7 +971,7 @@ textarea {
   font-weight: var(--weight-semibold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #B8860B;
+  color: #805b00;
   margin-bottom: var(--space-3);
   display: flex;
   align-items: center;

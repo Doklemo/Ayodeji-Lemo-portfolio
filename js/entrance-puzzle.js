@@ -31,11 +31,13 @@
   function preparePieces(width, height) {
     const columns = width >= 900 ? 5 : width >= 600 ? 4 : 3;
     const rows = 4;
-    const template = document.createElement('div');
+    // Trim the duplicated slider in an inert document before any images can load.
+    const inertDocument = document.createElement('template').content.ownerDocument;
+    const template = inertDocument.createElement('div');
     template.className = 'puzzle-page';
     template.style.width = `${width}px`;
     template.style.height = `${height}px`;
-    template.append(navigationBar.cloneNode(true), hero.cloneNode(true));
+    template.append(inertDocument.importNode(navigationBar, true), inertDocument.importNode(hero, true));
     template.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
     template.querySelectorAll('.animate-fade-up').forEach((node) => node.classList.remove('animate-fade-up'));
     template.querySelector('.scrolling-track + .scrolling-track')?.remove();
@@ -43,13 +45,34 @@
       .forEach((item) => item.remove());
 
     const fragment = document.createDocumentFragment();
+    const navBottom = navigationBar.getBoundingClientRect().bottom;
+    const media = hero.querySelector('.hero-media');
+    const mediaTop = media.offsetTop;
+    const mediaBottom = mediaTop + media.offsetHeight;
+    const mobile = width < 768;
+    if (mobile) {
+      template.querySelector('.nav-links')?.remove();
+      template.querySelector('.hero-name-portrait')?.remove();
+    }
     for (let row = 0; row < rows; row++) {
+      const y = Math.round(row * height / rows);
+      const h = Math.round((row + 1) * height / rows) - y;
+      // Reuse a cropped template for each row, retaining space for the tabs.
+      const rowTemplate = template.cloneNode(true);
+      if (y > navBottom + 24) rowTemplate.querySelector('.site-nav').remove();
+      if (y + h + 24 < mediaTop) rowTemplate.querySelector('.hero-media').remove();
+      if (mobile && y > mediaBottom + 24) {
+        rowTemplate.querySelector('.hero').remove();
+      } else if (mobile && y > mediaTop + 24) {
+        const reel = rowTemplate.querySelector('.hero-media');
+        reel.style.position = 'absolute';
+        reel.style.top = mediaTop + 'px';
+        rowTemplate.querySelector('.hero').replaceWith(reel);
+      }
       for (let column = 0; column < columns; column++) {
         const index = row * columns + column;
         const x = Math.round(column * width / columns);
-        const y = Math.round(row * height / rows);
         const w = Math.round((column + 1) * width / columns) - x;
-        const h = Math.round((row + 1) * height / rows) - y;
         const tab = (row + column) % 2 ? 1 : -1;
         const piece = document.createElement('div');
         piece.className = 'puzzle-piece';
@@ -62,7 +85,7 @@
           ${edge([0, h], column < columns - 1 ? tab : 0)}
           ${edge([-w, 0], row < rows - 1 ? tab : 0)}
           ${edge([0, -h], column ? tab : 0)} Z')`.replace(/\s+/g, ' ');
-        const page = template.cloneNode(true);
+        const page = rowTemplate.cloneNode(true);
         page.style.left = `${-x}px`;
         page.style.top = `${-y}px`;
         slice.append(page);
@@ -90,6 +113,7 @@
     entrance.hidden = true;
     entrance.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
     board.replaceChildren();
+    pieces.length = 0;
     galleryMotion?.play();
   }
 

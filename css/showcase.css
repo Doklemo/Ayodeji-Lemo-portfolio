@@ -1,0 +1,69 @@
+/* Project index, shared by Home and Work */
+#case-studies-pane .grid-work { row-gap:clamp(44px,6vw,80px); }
+[data-project].card { gap:20px; min-width:0; }
+[data-project].card:hover { transform:none; }
+.case-summary { padding-inline:3px; }
+.case-summary p { margin:0; }
+.case-summary .card-title {
+  font-size:clamp(23px,2.3vw,30px);
+  font-weight:600;
+  letter-spacing:-.04em;
+  line-height:1.15;
+  margin:8px 0 12px;
+}
+.case-link { color:inherit; text-decoration:none; }
+.case-link::after { content:""; position:absolute; inset:0; z-index:3; border-radius:var(--radius-xl); }
+.case-link:focus-visible::after { outline:2px solid var(--color-accent); outline-offset:6px; }
+.case-summary .card-desc { font:400 16px/1.55 var(--font-sans); color:var(--color-label-secondary); max-width:52ch; }
+.case-meta,.case-credit { color:var(--color-label-tertiary); font-size:var(--text-sm); }
+.case-summary .case-credit { margin-top:14px; }
+[data-project] .card-overlay-arrow {
+  left:auto; right:16px; bottom:16px; font-size:22px;
+  transform:translate(-4px,4px); transition:opacity 180ms ease,transform 220ms var(--ease-out);
+}
+[data-project]:focus-within .card-overlay-arrow { opacity:1; transform:none; }
+[data-project="kerashopper"] .card-image { background:white; }
+[data-project="kerashopper"] .card-image img { object-fit:contain; }
+@media (hover:none) {
+  [data-project] .card-overlay-arrow { opacity:1; transform:none; width:36px; height:36px; }
+}
+
+/* Gallery */
+.visual-filters { display:flex; flex-wrap:wrap; gap:2px 22px; margin-bottom:22px; }
+.visual-filters button {
+  padding:0; min-height:42px; background:none; border:none;
+  font:500 var(--text-sm) var(--font-sans); color:var(--color-label-tertiary);
+}
+.visual-filters button:is(:hover,[aria-pressed=true]) { color:var(--color-label-primary); }
+.visual-filters [aria-pressed=true] { text-decoration:underline 3px #ffd600; text-underline-offset:8px; }
+.grid-visuals { gap:24px; }
+.grid-visuals .visual-card {
+  padding:0; border:0; background:none; min-width:0;
+  width:100%; aspect-ratio:16/10; overflow:hidden; border-radius:var(--radius-md);
+}
+.visual-card[hidden],.lightbox-content [hidden] { display:none; }
+.visual-card .visual-img { display:block; width:100%; height:100%; min-height:0; object-fit:cover; }
+.visual-card[data-src]:hover img { transform:none; }
+
+/* Full-size viewer */
+.lightbox-dialog { max-width:94vw; max-height:96dvh; color:white; }
+.lightbox-content { flex-direction:column; gap:10px; }
+.lightbox-content :is(.lightbox-image,.lightbox-video) {
+  width:min(90vw,1280px); height:calc(90dvh - 110px);
+  max-width:none; max-height:none; border-radius:0; box-shadow:none;
+  animation:none; opacity:1; transform:none; object-fit:contain;
+}
+.lightbox-close { position:static; align-self:flex-end; }
+.viewer-footer { width:100%; display:flex; align-items:center; gap:8px; }
+#visual-count { margin-right:auto; font-size:var(--text-sm); }
+.viewer-footer button {
+  width:44px; height:44px; flex:none; color:white; font-size:22px;
+  background:#ffffff1a; border:1px solid #ffffff30; border-radius:50%;
+}
+.viewer-footer button:hover { background:#ffffff33; }
+html:has(.lightbox-dialog[open]) { overflow:hidden; }
+@media(prefers-reduced-motion:reduce) {
+  .lightbox-dialog::backdrop,.tab-panel.active { animation:none; }
+  [data-project] *, .visual-card * { transition:none !important; }
+  [data-project].card:hover .card-image img,.visual-card[data-src]:hover img { transform:none; }
+}

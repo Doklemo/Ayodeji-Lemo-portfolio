@@ -1,0 +1,11 @@
+/* Cross-document shared covers. Ordinary links remain the fallback. */
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto; }
+  ::view-transition-group(*) {
+    animation-duration:500ms;
+    animation-timing-function:cubic-bezier(.22,.75,.24,1);
+  }
+  ::view-transition-group(root) { animation-duration:220ms; }
+  ::view-transition-old(*), ::view-transition-new(*) { height:100%; object-fit:cover; }
+  ::view-transition-old(root), ::view-transition-new(root) { object-fit:fill; }
+}

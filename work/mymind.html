@@ -37,7 +37,9 @@
   <link rel="stylesheet" href="../css/animations.css">
   <link rel="stylesheet" href="../css/pages/case-study.css">
   <!-- Custom Cursor -->
-  <link rel="stylesheet" href="../css/cursor.css"></head>
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/showcase-transition.css">
+</head>
 
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -70,7 +72,7 @@
     </div>
   </nav>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <!-- ── Case Study Header ── -->
     <header class="cs-header">
@@ -122,8 +124,8 @@
     <!-- ── Cover Image ── -->
     <div class="cs-cover">
       <div class="container">
-        <div class="cs-cover-image">
-          <img src="../img/mymind/Cover image.webp" alt="Mymind — Mental Health Platform" loading="lazy" decoding="async">
+        <div class="cs-cover-image" style="view-transition-name: cover-mymind">
+          <img width="1440" height="800" src="../img/mymind/Cover image.webp" alt="Mymind — Mental Health Platform" loading="eager" decoding="async">
         </div>
       </div>
     </div>
@@ -183,11 +185,11 @@
         </div>
 
         <div class="cs-full-image">
-          <img src="../img/mymind/mymind LP.webp" alt="Mymind — Landing Page Redesign" loading="lazy" decoding="async">
+          <img width="1440" height="6021" src="../img/mymind/mymind LP.webp" alt="Mymind — Landing Page Redesign" loading="lazy" decoding="async">
         </div>
 
         <div class="cs-full-image">
-          <div style="position: relative; padding-bottom: 56.25%; height: 0;"><iframe src="https://cap.so/embed/4mhaa9v0exz39zt" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: var(--radius-xl);"></iframe></div>
+          <div style="position: relative; padding-bottom: 56.25%; height: 0;"><iframe loading="lazy" title="Mymind product walkthrough" src="https://cap.so/embed/4mhaa9v0exz39zt" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: var(--radius-xl);"></iframe></div>
         </div>
 
       </div>
@@ -203,10 +205,10 @@
         <div class="grid-work">
           <!-- Card 1: Reliance HMO -->
           <article class="card" data-domain="fintech">
-            <a href="reliance" class="card-link" aria-label="Reliance HMO case study">
+            <a href="reliance" class="card-link">
               <div class="card-image-wrapper">
                 <div class="card-image">
-                  <img src="../img/Reliance/Header.webp" alt="Reliance Project Cover" loading="lazy" decoding="async">
+                  <img width="1440" height="1024" src="../img/Reliance/Header.webp" alt="Reliance Project Cover" loading="lazy" decoding="async">
                 </div>
                 <div class="card-overlay-tags">
                   <span class="overlay-tag">Landing page</span>
@@ -231,10 +233,10 @@
 
           <!-- Card 2: Gladys AI -->
           <article class="card" data-domain="health">
-            <a href="gladys" class="card-link" aria-label="Gladys AI case study">
+            <a href="gladys" class="card-link">
               <div class="card-image-wrapper">
                 <div class="card-image">
-                  <img src="../img/Gladys/Cover image.webp" alt="Gladys AI Project Cover" loading="lazy" decoding="async">
+                  <img width="1440" height="1080" src="../img/Gladys/Cover image.webp" alt="Gladys AI Project Cover" loading="lazy" decoding="async">
                 </div>
                 <div class="card-overlay-tags">
                   <span class="overlay-tag">AI</span>
@@ -269,13 +271,23 @@
       <div class="container">
         <div class="footer-cta-inner">
           <div class="footer-cta-left">
-            <h2 class="footer-cta-headline">Got a project<br>in mind?<br>Let's talk.</h2>
+            <div class="footer-signature">
+              <img src="../img/designer_portrait.webp" alt="" width="44" height="44" loading="lazy">
+              <span>Ayodeji Lemo<small>Product designer · Lagos, Nigeria</small></span>
+            </div>
+            <h2 class="footer-cta-headline">What are you<br> working on?</h2>
           </div>
           <div class="footer-cta-right">
-            <p class="footer-cta-body">I'm currently open to senior product design roles and select freelance
-              opportunities. I work closely with product and engineering teams to ship experiences that make a real
-              difference — and I'd love to hear about what you're building.</p>
-            <a href="../contact" class="footer-cta-link">Send me a message →</a>
+            <p class="footer-cta-body">I’m open to senior product design roles and select freelance projects. Tell me about your team or the problem you’re trying to solve.</p>
+            <div class="footer-actions">
+              <a href="../contact?type=fulltime">Discuss a role ↗</a>
+              <a href="../contact?type=freelance">Start a project ↗</a>
+              <a href="../contact?type=collab">Collaborate ↗</a>
+            </div>
+            <div class="footer-email">
+              <a href="mailto:dejilemo@gmail.com">dejilemo@gmail.com</a>
+              <button type="button" hidden aria-live="polite">Copy email</button>
+            </div>
           </div>
         </div>
       </div>
@@ -285,7 +297,7 @@
     <div class="footer-gallery">
       <div class="container">
         <div class="footer-gallery-header">
-          <h3>It is not all about work</h3>
+          <h2>It is not all about work</h2>
           <svg class="curly-arrow" width="80" height="80" viewBox="0 0 100 100" fill="none"
             xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M20,20 C60,-10 90,40 50,50 C10,60 30,90 80,90" stroke="currentColor" stroke-width="3" fill="none"
@@ -298,7 +310,7 @@
       <div class="footer-gallery-inner" aria-hidden="true">
         <div class="footer-card footer-card--has-gif" style="transform: rotate(-8deg) translateY(40px);">
           <img src="../img/jujutsu.webp" alt="Jujutsu Kaisen" class="card-static" loading="lazy" decoding="async">
-          <video src="../img/jjk.webm" class="card-gif" autoplay loop muted playsinline aria-label="Jujutsu Kaisen animated"></video>
+          <video src="../img/jjk.webm" class="card-gif" preload="none" loop muted playsinline aria-label="Jujutsu Kaisen animated"></video>
         </div>
         <div class="footer-card footer-card--info" style="transform: rotate(5deg) translateY(10px);">
           <p>Lagos, Nigeria</p>
@@ -307,15 +319,15 @@
         </div>
         <div class="footer-card footer-card--has-gif" style="transform: rotate(-4deg) translateY(60px);">
           <img src="../img/Demon-slayer.webp" alt="Demon Slayer" class="card-static" loading="lazy" decoding="async">
-          <video src="../img/demon-slayer.webm" class="card-gif" autoplay loop muted playsinline aria-label="Demon Slayer animated"></video>
+          <video src="../img/demon-slayer.webm" class="card-gif" preload="none" loop muted playsinline aria-label="Demon Slayer animated"></video>
         </div>
         <div class="footer-card footer-card--has-gif" style="transform: rotate(7deg) translateY(5px);">
           <img src="../img/GOW.webp" alt="God of War" class="card-static" loading="lazy" decoding="async">
-          <video src="../img/gow.webm" class="card-gif" autoplay loop muted playsinline aria-label="God of War animated"></video>
+          <video src="../img/gow.webm" class="card-gif" preload="none" loop muted playsinline aria-label="God of War animated"></video>
         </div>
         <div class="footer-card footer-card--has-gif" style="transform: rotate(3deg) translateY(50px);">
           <img src="../img/TLOU.webp" alt="The Last of Us" class="card-static" loading="lazy" decoding="async">
-          <video src="../img/tlou.webm" class="card-gif" autoplay loop muted playsinline aria-label="The Last of Us animated"></video>
+          <video src="../img/tlou.webm" class="card-gif" preload="none" loop muted playsinline aria-label="The Last of Us animated"></video>
         </div>
       </div>
     </div>
@@ -373,7 +385,8 @@
     <div class="footer-bar">
       <div class="container">
         <p class="footer-copy">&copy; 2026 Ayodeji Lemo</p>
-        <p class="footer-copy">Product Designer · Lagos, Nigeria</p>
+        <p class="footer-copy">Lagos, Nigeria <time class="footer-clock"></time></p>
+        <a class="footer-top" href="#top">Back to top ↑</a>
       </div>
     </div>
 

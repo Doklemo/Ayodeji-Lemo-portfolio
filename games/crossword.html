@@ -426,10 +426,11 @@
 <!-- Top Bar -->
 <div class="top-bar">
   <a href="../playground" class="btn-back" aria-label="Back to Playground">←</a>
-  <div class="bar-title" onclick="openLevelModal()" style="cursor:pointer; display:flex; align-items:center; gap:6px;">
+  <h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Word Cross</h1>
+  <button type="button" class="bar-title" onclick="openLevelModal()" style="cursor:pointer; display:flex; align-items:center; gap:6px; background:none; border:0; font-family:inherit">
     <span id="current-level-display">Level 1</span>
-    <span style="font-size:12px; opacity:0.6">▼</span>
-  </div>
+    <span aria-hidden="true" style="font-size:12px; opacity:0.6">▼</span>
+  </button>
   <div class="score-badge">
     <div class="score-coin">✦</div>
     <span id="score-display">0</span>

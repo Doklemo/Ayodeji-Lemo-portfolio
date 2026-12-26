@@ -91,6 +91,20 @@ blockquote {
   transform: translateY(0);
 }
 
+:where(main a, main button, main input, main textarea, main select, main summary, main [tabindex]) {
+  scroll-margin-top: 96px;
+}
+main:focus { outline:none; }
+:where(button, summary, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.hero-media:focus-visible { outline-offset:-3px; }
+[data-theme="dark"] .skip-link { color:#151516; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+}
+
 /* Utility Classes */
 .text-label {
   font-size: var(--text-xs);

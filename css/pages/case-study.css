@@ -54,7 +54,7 @@
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-label-quaternary);
+  color: var(--color-label-tertiary);
   font-weight: var(--weight-medium);
 }
 
@@ -131,7 +131,7 @@
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-label-quaternary);
+  color: var(--color-label-tertiary);
   font-weight: var(--weight-medium);
   padding-top: var(--space-1);
   position: sticky;
@@ -139,6 +139,7 @@
 }
 
 .cs-row-content {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
@@ -235,6 +236,10 @@
   width: 100%;
 }
 
+@media (prefers-reduced-motion:reduce) {
+  .cs-carousel-track { transition:none; }
+}
+
 .cs-carousel-slide img {
   width: 100%;
   height: auto;
@@ -243,6 +248,7 @@
 
 /* Dot indicators */
 .cs-carousel-dots {
+  flex-wrap:wrap;
   display: flex;
   justify-content: center;
   gap: var(--space-2);
@@ -250,20 +256,16 @@
 }
 
 .cs-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radius-full);
-  border: none;
-  background: var(--color-separator);
-  cursor: pointer;
-  padding: 0;
-  transition: background var(--duration-base) var(--ease-standard),
-              width var(--duration-base) var(--ease-standard);
+  display:grid; place-items:center; width:28px; height:32px;
+  padding:0; background:transparent; border:none; cursor:pointer;
 }
-
-.cs-dot--active {
-  background: var(--color-label-primary);
-  width: 24px;
+.cs-dot::before {
+  content:""; width:8px; height:8px; border-radius:var(--radius-full);
+  background:var(--color-label-tertiary);
+}
+.cs-dot--active::before { width:24px; background:var(--color-label-primary); }
+@media (prefers-reduced-motion:no-preference) {
+  .cs-dot::before { transition:width 180ms ease, background 180ms ease; }
 }
 
 /* ── Placeholder for images not yet provided ─────────────── */
@@ -275,7 +277,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-label-quaternary);
+  color: var(--color-label-tertiary);
   font-size: var(--text-sm);
 }
 

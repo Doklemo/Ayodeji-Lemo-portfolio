@@ -31,6 +31,7 @@ function showIntroSkip(dismiss, signal) {
   }, options);
   signal.addEventListener('abort', () => {
     button.hidden = true;
+    document.dispatchEvent(new Event('introend'));
   }, { once: true });
 }
 

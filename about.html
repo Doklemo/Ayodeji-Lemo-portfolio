@@ -43,7 +43,7 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/pages/about.css">
   <!-- Custom Cursor -->
-  <link rel="stylesheet" href="css/cursor.css">
+
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -60,6 +60,7 @@
     "knowsAbout": ["Product Design", "UX Design", "AI Design Engineering", "Fintech", "SaaS", "HR Tech"]
   }
   </script>
+  <script src="js/theme.js"></script>
 </head>
 
 <body>
@@ -91,7 +92,7 @@
   </nav>
 
   <!-- Main Content -->
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <!-- Hero -->
     <section class="section about-hero">
@@ -99,17 +100,14 @@
         <div class="about-hero-inner">
           <!-- Left: Text -->
           <div class="about-text">
-            <span class="text-label">About</span>
-            <h1 class="about-title">I make products that earn trust.</h1>
-            <p class="about-lead">
-              Product Designer with 5+ years designing complex workplace
-              tools people rely on daily. I've owned product design from start to
-              finish for payroll systems, recruitment platforms, and fintech products — from
-              user research through final quality checks. I also build my own tools with AI,
-              from Figma plugins to mobile apps. I turn complex product
-              requirements into intuitive, easy-to-use interfaces across web and
-              mobile platforms.
-            </p>
+            <span class="text-label">Product designer · Lagos, Nigeria</span>
+            <h1 class="about-title">Hi, I’m Ayodeji Lemo.</h1>
+            <p class="about-lead">For over five years, I’ve designed tools for people who have a lot riding on a single click, from paying a team to applying for a job.</p>
+            <p>My favourite part of a project is sitting with someone as they walk me through their day. Sometimes the biggest improvement is a step we can remove. Other times I’ll build an app or a Figma plugin to test a new idea.</p>
+            <div class="about-actions">
+              <a class="btn btn-dark" href="contact">Let’s chat ↗</a>
+              <a class="about-link" href="Ayodeji_Lemo_CV.pdf" download>Download resume ↓</a>
+            </div>
           </div>
           <!-- Right: Photo frame -->
           <div class="about-visual">
@@ -121,161 +119,104 @@
       </div>
     </section>
 
-    <!-- What I Believe -->
-    <section class="section about-beliefs">
-      <div class="container">
-        <div class="section-header">
-          <span class="text-label">What I believe</span>
-        </div>
-        <div class="beliefs-grid">
-          <div class="belief-card">
-            <span class="belief-number">01</span>
-            <h2 class="belief-title">Ship beats perfect.</h2>
-            <p class="belief-body">A good product in users' hands beats a perfect design in Figma. I optimise for
-              learning velocity, not pixel perfection.</p>
-          </div>
-          <div class="belief-card">
-            <span class="belief-number">02</span>
-            <h2 class="belief-title">Outcomes over outputs.</h2>
-            <p class="belief-body">Screens don't create value. Behaviour change does. I measure success by what users
-              do, not what they see.</p>
-          </div>
-          <div class="belief-card">
-            <span class="belief-number">03</span>
-            <h2 class="belief-title">Constraints are creative fuel.</h2>
-            <p class="belief-body">The best design work I've done happened under real pressure — tight timelines,
-              technical limits, and ruthless scope.</p>
-          </div>
-          <div class="belief-card">
-            <span class="belief-number">04</span>
-            <h2 class="belief-title">Design is a team sport.</h2>
-            <p class="belief-body">I do my best work alongside engineers, PMs, and researchers — not in isolation.
-              Collaboration isn't a soft skill, it's a design tool.</p>
-          </div>
+    <section class="section about-beliefs" aria-labelledby="principles">
+      <div class="container about-columns">
+        <h2 id="principles">What guides <br>my work</h2>
+        <div class="principles">
+          <article>
+            <h3>Ask someone to show you.</h3>
+            <p>At Workskuad, I learned that some office managers spent just a fifth of their time recruiting. That helped me focus the hiring flow on getting them to a shortlist quickly.</p>
+            <a class="about-link" href="work/workskuad-talent">Workskuad Talent ↗</a>
+          </article>
+          <article>
+            <h3>Design for the day things go wrong.</h3>
+            <p>A market shopper can lose signal in the middle of an order. I built KeraShopper so the shopping list still works offline.</p>
+            <a class="about-link" href="work/kerashopper">KeraShopper ↗</a>
+          </article>
+          <article>
+            <h3>Measure the time people get back.</h3>
+            <p>I worked with the payroll team to simplify bonus processing. A task that took 45 minutes now takes five. That’s 40 minutes back on every run.</p>
+            <a class="about-link" href="work/workskuad-payroll">Workskuad Payroll ↗</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Experience -->
-    <section class="section about-experience">
+    <section class="section about-experience" id="experience" aria-labelledby="career">
       <div class="container">
-        <div class="section-header">
-          <span class="text-label">Experience</span>
-        </div>
-        <div class="experience-timeline">
-
-          <div class="timeline-item">
-            <div class="timeline-date">
-              <span>2024 — 2026</span>
-            </div>
-            <div class="timeline-content">
-              <h2 class="timeline-role">UI/UX Designer (Senior)</h2>
-              <p class="timeline-company">Benmore Technologies</p>
-              <p class="timeline-desc">Lead end-to-end UX design, creating compelling product experiences that match
-                client goals and are validated through user research and testing. Built and maintain a design
-                system, ensuring designs are implemented accurately through structured quality reviews. Use AI-powered
-                design tools to reduce ideation-to-prototype timelines by ~40%.</p>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-date">
-              <span>2021 — 2025</span>
-            </div>
-            <div class="timeline-content">
-              <h2 class="timeline-role">Founding Product Designer</h2>
-              <p class="timeline-company">Goodtalent Corporation</p>
-              <p class="timeline-desc">Served as the founding designer shaping the entire product design language for a
-                suite of HR-tech products: a payroll system, a coding assessment platform, and an AI-powered hiring
-                platform that raised $250,000. Integrated AI-driven UX patterns to reduce task completion time and
-                improve recruiter efficiency.</p>
-              <p class="timeline-desc" style="font-size: var(--text-sm); color: var(--color-label-tertiary); margin-top: 8px; font-style: italic;">Transitioned to full-time at Benmore in 2024 while completing final Workskuad products at Goodtalent through early 2025.</p>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-date">
-              <span>2022 — 2023</span>
-            </div>
-            <div class="timeline-content">
-              <h2 class="timeline-role">UI/UX Designer</h2>
-              <p class="timeline-company">Workfynder</p>
-              <p class="timeline-desc">Designed the end-to-end experience for a two-sided marketplace connecting
-                artisans and employers, spanning web and mobile app touchpoints. Delivered high-fidelity UI designs and
-                interactive prototypes that improved job application completion rates.</p>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-date">
-              <span>2022 — 2023</span>
-            </div>
-            <div class="timeline-content">
-              <h2 class="timeline-role">UI/UX Designer</h2>
-              <p class="timeline-company">Prime Expression</p>
-              <p class="timeline-desc">Designed the full product suite for Adbond Harvest & Homes Limited — landing
-                page, client portal, staff platform, and admin dashboard from ideation to final delivery.</p>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-date">
-              <span>2021 — 2022</span>
-            </div>
-            <div class="timeline-content">
-              <h2 class="timeline-role">Product Designer</h2>
-              <p class="timeline-company">Sitepro App</p>
-              <p class="timeline-desc">Led ideation and design of the Sitepro mobile application, defining the visual
-                language and interaction model from the ground up. Produced wireframes and prototypes for iterative
-                testing.</p>
-            </div>
-          </div>
-
+        <h2 id="career">Where I’ve worked</h2>
+        <div class="career-list">
+          <details open>
+            <summary><span>2024 — 2026</span><strong>Benmore Technologies</strong><span>Senior UI/UX Designer</span></summary>
+            <div><p>I led design from research to release, maintained the design system and reviewed the finished interfaces with engineers. Using AI to test ideas in working prototypes cut the time from idea to prototype by about 40%.</p></div>
+          </details>
+          <details>
+            <summary><span>2021 — 2025</span><strong>Goodtalent Corporation</strong><span>Founding Product Designer</span></summary>
+            <div><p>I shaped the design language across payroll, coding assessments and an AI hiring platform that raised $250,000. I joined Benmore full-time in 2024 and finished my remaining Workskuad projects in early 2025.</p>
+              <a class="about-link" href="work/workskuad-talent">Explore Workskuad Talent ↗</a></div>
+          </details>
+          <details>
+            <summary><span>2022 — 2023</span><strong>Workfynder</strong><span>UI/UX Designer</span></summary>
+            <div><p>I designed both sides of a marketplace for artisans and employers. I prototyped the application journey on web and mobile to help more people finish applying.</p></div>
+          </details>
+          <details>
+            <summary><span>2022 — 2023</span><strong>Prime Expression</strong><span>UI/UX Designer</span></summary>
+            <div><p>I designed the landing page, client portal, staff tools and admin dashboard for Adbond Harvest &amp; Homes Limited, from the first sketches through delivery.</p></div>
+          </details>
+          <details>
+            <summary><span>2021 — 2022</span><strong>Sitepro App</strong><span>Product Designer</span></summary>
+            <div><p>I developed the visual language and interaction patterns for Sitepro’s mobile app, then used wireframes and prototypes to test and refine the flows.</p></div>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
-    <section class="section about-skills">
+    <section class="section about-skills" aria-labelledby="capabilities">
       <div class="container">
-        <div class="section-header">
-          <span class="text-label">Skills &amp; Tools</span>
-        </div>
+        <h2 id="capabilities">What I bring to a team</h2>
         <div class="skills-grid">
-          <div class="skills-group">
-            <h2 class="skills-group-title">Design</h2>
-            <ul role="list">
-              <li>Product &amp; UX/UI Design</li>
-              <li>Design Systems</li>
-              <li>User Research &amp; Testing</li>
-              <li>Wireframing &amp; Prototyping</li>
-              <li>Visual Design</li>
-            </ul>
-          </div>
-          <div class="skills-group">
-            <h2 class="skills-group-title">AI &amp; Engineering</h2>
-            <ul role="list">
-              <li>AI-Assisted Design Workflows</li>
-              <li>Prompt Engineering for Design</li>
-              <li>AI-Driven UX Personalisation</li>
-              <li>No-Code / Low-Code Platforms</li>
-            </ul>
-          </div>
-          <div class="skills-group">
-            <h2 class="skills-group-title">Tools &amp; Platforms</h2>
-            <ul role="list">
-              <li>Figma</li>
-              <li>Framer, Webflow &amp; Elementor</li>
-              <li>Claude Code, Antigravity, Cursor</li>
-              <li>Zeplin (Developer Handoff)</li>
-            </ul>
-          </div>
+          <article>
+            <h3>Product design</h3>
+            <p>Interviews, usability tests, journey mapping, wireframes and interactive prototypes.</p>
+            <div><span><img src="img/toolkit/figma.svg" alt="" width="18" height="18">Figma</span><span><img src="img/toolkit/framer.svg" alt="" width="18" height="18">Framer</span></div>
+          </article>
+          <article>
+            <h3>Design systems</h3>
+            <p>Reusable components, interaction states, documentation and implementation reviews with engineers.</p>
+            <div><span><img src="img/toolkit/figma.svg" alt="" width="18" height="18">Figma</span><span><img src="img/toolkit/github.svg" alt="" width="18" height="18">GitHub</span></div>
+          </article>
+          <article>
+            <h3>Design engineering</h3>
+            <p>Working apps, Figma plugins and responsive websites. I use Claude, Antigravity and Cursor alongside Codex.</p>
+            <div><span><img src="img/toolkit/codex.svg" alt="" width="18" height="18">Codex</span><span><img src="img/toolkit/vercel.svg" alt="" width="18" height="18">Vercel</span></div>
+          </article>
         </div>
+        <a class="about-link" href="/#toolkit">Explore my toolkit ↗</a>
       </div>
     </section>
 
-
-
+    <section class="section off-hours" aria-labelledby="off-title">
+      <div class="container about-columns">
+        <div>
+          <h2 id="off-title">Off the clock</h2>
+          <p>When I close Figma, I’m often switching between anime and games. Here are a few favourites.</p>
+          <a class="about-link" href="playground">Visit my playground ↗</a>
+        </div>
+        <fieldset>
+          <legend>My picks</legend>
+          <input type="radio" name="picks" id="anime" checked><label for="anime">Anime</label>
+          <input type="radio" name="picks" id="games"><label for="games">Games</label>
+          <div class="picks">
+            <figure><img src="img/jujutsu.webp" alt="" loading="lazy"><figcaption>Jujutsu Kaisen</figcaption></figure>
+            <figure><img src="img/Demon-slayer.webp" alt="" loading="lazy"><figcaption>Demon Slayer</figcaption></figure>
+          </div>
+          <div class="picks">
+            <figure><img src="img/GOW.webp" alt="" loading="lazy"><figcaption>God of War</figcaption></figure>
+            <figure><img src="img/TLOU.webp" alt="" loading="lazy"><figcaption>The Last of Us</figcaption></figure>
+          </div>
+        </fieldset>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -285,58 +226,29 @@
       <div class="container">
         <div class="footer-cta-inner">
           <div class="footer-cta-left">
-            <h2 class="footer-cta-headline">Got a project<br>in mind?<br>Let's talk.</h2>
+            <div class="footer-signature">
+              <img src="img/designer_portrait.webp" alt="" width="44" height="44" loading="lazy">
+              <span>Ayodeji Lemo<small>Product designer · Lagos, Nigeria</small></span>
+            </div>
+            <h2 class="footer-cta-headline">What are you<br> working on?</h2>
           </div>
           <div class="footer-cta-right">
-            <p class="footer-cta-body">I'm currently open to senior product design roles and select freelance
-              opportunities. I work closely with product and engineering teams to ship experiences that make a real
-              difference — and I'd love to hear about what you're building.</p>
-            <a href="contact" class="footer-cta-link">Send me a message →</a>
+            <p class="footer-cta-body">I’m open to senior product design roles and select freelance projects. Tell me about your team or the problem you’re trying to solve.</p>
+            <div class="footer-actions">
+              <a href="contact?type=fulltime">Discuss a role ↗</a>
+              <a href="contact?type=freelance">Start a project ↗</a>
+              <a href="contact?type=collab">Collaborate ↗</a>
+            </div>
+            <div class="footer-email">
+              <a href="mailto:dejilemo@gmail.com">dejilemo@gmail.com</a>
+              <button type="button" hidden aria-live="polite">Copy email</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Zone 2: Scattered Polaroid Cards -->
-    <div class="footer-gallery">
-      <div class="container">
-        <div class="footer-gallery-header">
-          <h3>It is not all about work</h3>
-          <svg class="curly-arrow" width="80" height="80" viewBox="0 0 100 100" fill="none"
-            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M20,20 C60,-10 90,40 50,50 C10,60 30,90 80,90" stroke="currentColor" stroke-width="3" fill="none"
-              stroke-linecap="round" />
-            <path d="M65,75 L80,90 L65,100" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </div>
-      </div>
-      <div class="footer-gallery-inner" aria-hidden="true">
-        <div class="footer-card footer-card--has-gif" style="transform: rotate(-8deg) translateY(40px);">
-          <img src="img/jujutsu.webp" alt="Jujutsu Kaisen" class="card-static" loading="lazy" decoding="async">
-          <video src="img/jjk.webm" class="card-gif" autoplay loop muted playsinline aria-label="Jujutsu Kaisen animated"></video>
-        </div>
-        <div class="footer-card footer-card--info" style="transform: rotate(5deg) translateY(10px);">
-          <p>Lagos, Nigeria</p>
-          <p>dejilemo@gmail.com</p>
-          <p>Open to work</p>
-        </div>
-        <div class="footer-card footer-card--has-gif" style="transform: rotate(-4deg) translateY(60px);">
-          <img src="img/Demon-slayer.webp" alt="Demon Slayer" class="card-static" loading="lazy" decoding="async">
-          <video src="img/demon-slayer.webm" class="card-gif" autoplay loop muted playsinline aria-label="Demon Slayer animated"></video>
-        </div>
-        <div class="footer-card footer-card--has-gif" style="transform: rotate(7deg) translateY(5px);">
-          <img src="img/GOW.webp" alt="God of War" class="card-static" loading="lazy" decoding="async">
-          <video src="img/gow.webm" class="card-gif" autoplay loop muted playsinline aria-label="God of War animated"></video>
-        </div>
-        <div class="footer-card footer-card--has-gif" style="transform: rotate(3deg) translateY(50px);">
-          <img src="img/TLOU.webp" alt="The Last of Us" class="card-static" loading="lazy" decoding="async">
-          <video src="img/tlou.webm" class="card-gif" autoplay loop muted playsinline aria-label="The Last of Us animated"></video>
-        </div>
-      </div>
-    </div>
-
-    <!-- Zone 3: Brand Tagline + Nav Columns -->
+    <!-- Brand and navigation -->
     <div class="footer-main">
       <div class="container">
         <div class="footer-body">
@@ -391,7 +303,8 @@
     <div class="footer-bar">
       <div class="container">
         <p class="footer-copy">&copy; 2026 Ayodeji Lemo</p>
-        <p class="footer-copy">Product Designer · Lagos, Nigeria</p>
+        <p class="footer-copy">Lagos, Nigeria <time class="footer-clock"></time></p>
+        <a class="footer-top" href="#top">Back to top ↑</a>
       </div>
     </div>
 
