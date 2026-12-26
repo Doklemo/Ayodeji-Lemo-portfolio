@@ -14,6 +14,7 @@
 
   const sources = [
     ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13].map((number) => `img/mockup_${number}.webp`),
+    'img/mockup_kairos.webp',
     'img/previews/rain-0.webp',
     'img/previews/rain-1.webp',
     'img/previews/rain-2.webp',
