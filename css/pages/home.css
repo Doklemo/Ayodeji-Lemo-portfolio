@@ -126,6 +126,10 @@
   min-height: 44px;
 }
 
+.hero-actions .btn.btn-dark:hover {
+  color: var(--color-fill-primary);
+}
+
 .hero-actions .btn-light {
   border: 0;
 }
@@ -239,7 +243,6 @@
 .hero-strong > span { display:block; }
 .hero-media .mockup-img { max-width:none; }
 .hero-headline { letter-spacing:-.045em; line-height:1.09; }
-.hero-actions span { display:inline-block; }
 .hero-actions .btn { white-space:nowrap; }
 .credits[hidden] { display: none; }
 .credits {
@@ -281,9 +284,9 @@
 .mockup-item { position:relative; }
 .mockup-img { -webkit-user-drag:none; }
 @media(prefers-reduced-motion:no-preference) {
-  .hero-actions :is(svg,span),.credits a { transition:transform 180ms var(--ease-out), opacity 180ms ease; }
-  .hero-actions .btn:hover span { transform:translate(2px,-2px); }
-  .hero-actions .btn:hover svg { transform:translateY(-2px) rotate(-7deg); }
+  .hero-actions svg,.credits a { transition:transform 180ms var(--ease-out), opacity 180ms ease; }
+  .hero-actions .btn-dark:hover svg { transform:translate(2px,-2px); }
+  .hero-actions .btn-light:hover svg { transform:translateY(-2px) rotate(-7deg); }
   .hero-actions .btn:active { transform:scale(.97); }
   .credits a:hover { transform:translateY(-2px); }
   .hero-name-highlight:is(:hover,:focus-visible) .hero-name-portrait { transform:perspective(450px) rotate(-5deg) rotateY(var(--tilt,0deg)); }
