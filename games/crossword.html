@@ -234,19 +234,19 @@
 
     @keyframes shake {
       0%,100% { transform: translateX(0); }
-      20%      { transform: translateX(-6px); }
-      40%      { transform: translateX(6px); }
-      60%      { transform: translateX(-4px); }
-      80%      { transform: translateX(4px); }
+      20% { transform: translateX(-4px); }
+      40% { transform: translateX(3px); }
+      60% { transform: translateX(-2px); }
+      80% { transform: translateX(1px); }
     }
-    .shake { animation: shake 0.45s ease forwards; }
+    .shake { animation: shake 340ms ease-in-out; }
 
     @keyframes pop {
-      0%   { transform: scale(1); }
-      40%  { transform: scale(1.18); }
+      0% { transform: scale(.93); }
+      45% { transform: scale(1.06); }
       100% { transform: scale(1); }
     }
-    .pop { animation: pop 0.3s ease forwards; }
+    .pop { animation: pop 240ms ease-out; }
 
     /* ────────────── BOTTOM PANEL ────────────── */
     .bottom-panel {
@@ -404,6 +404,12 @@
       .bank-tile { width: 30px; height: 30px; font-size: 13px; }
       .clue-list-toggle { top: 70px; }
       .game-wrap { padding-top: 120px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .star, .shake, .pop { animation: none !important; }
+      .star { opacity: .55; }
+      * { transition: none !important; }
+      .tile:active:not(.tile-black) { transform: none; }
     }
   </style>
 </head>
@@ -795,7 +801,15 @@ function activateWord(num, dir) {
   // Update clue display
   const dirLabel = dir === 'A' ? 'Across' : 'Down';
   document.getElementById('clue-badge').textContent = `${num} ${dirLabel}`;
-  document.getElementById('clue-text').textContent = activeWord.clue;
+  const clueText = document.getElementById('clue-text');
+  if (clueText.textContent !== activeWord.clue) {
+    clueText.textContent = activeWord.clue;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      clueText.getAnimations().forEach(animation => animation.cancel());
+      clueText.animate([{opacity:.4, translate:'0 4px'}, {opacity:1, translate:'0 0'}],
+        {duration:220, easing:'ease-out'});
+    }
+  }
 
   renderGrid();
   renderBank();

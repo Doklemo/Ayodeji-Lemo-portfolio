@@ -11,7 +11,9 @@
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   cursor: pointer;
-  transition: all var(--duration-base) var(--ease-standard);
+  transition: background-color 180ms var(--ease-standard), color 180ms var(--ease-standard),
+              border-color 180ms var(--ease-standard), box-shadow 180ms var(--ease-standard),
+              transform 360ms var(--ease-soft), scale 420ms var(--ease-spring);
   border: none;
   text-decoration: none;
   line-height: 1;
@@ -545,6 +547,8 @@ textarea {
 }
 
 .tab-list {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   background-color: var(--color-fill-secondary);
   padding: 4px;
@@ -580,6 +584,21 @@ textarea {
   box-shadow: var(--shadow-sm);
 }
 
+/* A single moving surface follows both keyboard and pointer selection. */
+.tab-list.has-marker::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 4px auto 4px 0;
+  width: var(--tab-width);
+  transform: translateX(var(--tab-left));
+  background: var(--color-fill-primary);
+  border-radius: inherit;
+  box-shadow: var(--shadow-sm);
+}
+.has-marker .tab-btn.active { background: transparent; box-shadow: none; }
+
 /* Tab Panels */
 .tab-panel {
   display: none;
@@ -590,10 +609,22 @@ textarea {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tab-btn { transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, scale 140ms ease; }
-  .tab-btn:active { scale: .97; }
-  .tab-panel.active.tab-enter { animation: tab-in 260ms var(--ease-out); }
-  @keyframes tab-in { from { opacity: .3; transform: translateY(5px); } }
+  .tab-btn { transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, scale 420ms var(--ease-spring); }
+  :is(.btn, .tab-btn):not(:disabled):active {
+    scale: .97;
+    transition-duration: 120ms;
+    transition-timing-function: var(--ease-follow);
+  }
+  .tab-list.moving::before {
+    transition: transform 360ms var(--ease-soft), width 300ms var(--ease-follow);
+  }
+  .tab-panel.active.tab-enter > :is(.grid-work,.grid-visuals,.build-grid) > :nth-child(-n+4) {
+    animation: tab-in 350ms var(--ease-soft) var(--entry-delay, 0ms) backwards;
+  }
+  .tab-enter > div > :nth-child(2) { --entry-delay: 35ms; }
+  .tab-enter > div > :nth-child(3) { --entry-delay: 65ms; }
+  .tab-enter > div > :nth-child(4) { --entry-delay: 90ms; }
+  @keyframes tab-in { from { opacity: 0; translate: 0 9px; } }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -816,7 +847,7 @@ textarea {
 
 
 .section-link {
-  transition: color var(--duration-fast) var(--ease-standard), opacity var(--duration-base) var(--ease-standard) !important;
+  transition: color var(--duration-fast) var(--ease-standard), opacity var(--duration-base) var(--ease-standard);
 }
 
 @media (max-width: 768px) {
@@ -829,95 +860,12 @@ textarea {
    Portfolio Credibility Components
    ============================================================ */
 
-/* Status Badge — Project type indicator */
-.cs-status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: var(--radius-full);
-  font-size: 12px;
-  font-weight: var(--weight-medium);
-  letter-spacing: 0.02em;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.cs-status-badge::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.cs-status-badge--shipped {
-  background: rgba(29, 150, 85, 0.1);
-  color: #13693e;
-}
-
-[data-theme=dark] .cs-status-badge--shipped { color:#79dba5; }
-.cs-status-badge--shipped::before {
-  background: var(--color-success);
-}
-
-.cs-status-badge--concept {
-  background: rgba(0, 102, 204, 0.08);
-  color: var(--color-accent);
-}
-
-.cs-status-badge--concept::before {
-  background: var(--color-accent);
-}
-
-.cs-status-badge--exploration {
-  background: rgba(174, 174, 178, 0.15);
-  color: var(--color-label-secondary);
-}
-
-.cs-status-badge--exploration::before {
-  background: var(--color-label-quaternary);
-}
-
-.cs-status-badge--prototype {
-  background: rgba(255, 107, 0, 0.08);
-  color: var(--color-warning);
-}
-
-.cs-status-badge--prototype::before {
-  background: var(--color-warning);
-}
-
-/* Evidence Annotation — Metric methodology note */
 .cs-evidence {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-5);
-  background: var(--color-fill-secondary);
-  border-left: 3px solid var(--color-accent);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  margin-top: var(--space-3);
-  margin-bottom: var(--space-2);
+  display: grid;
+  gap: 6px;
 }
-
-.cs-evidence p {
-  font-size: var(--text-sm) !important;
-  color: var(--color-label-tertiary) !important;
-  line-height: var(--leading-snug) !important;
-  margin: 0 !important;
-  font-style: italic;
-}
-
-.cs-evidence-label {
-  font-size: 10px;
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  flex-shrink: 0;
-  padding-top: 2px;
-}
+.cs-evidence-label { font-weight: var(--weight-medium); }
+.cs-row-content .cs-evidence p { font-size: var(--text-sm); }
 
 /* Team Block — Ownership & composition */
 .cs-team-block {
@@ -954,39 +902,6 @@ textarea {
   .cs-team-block {
     grid-template-columns: 1fr;
   }
-}
-
-/* Judgment Callout — Honest design moments */
-.cs-judgment {
-  padding: var(--space-6);
-  background: #FFFBF0;
-  border: 1px solid #F0E6CC;
-  border-radius: var(--radius-lg);
-  margin-top: var(--space-4);
-  margin-bottom: var(--space-2);
-}
-
-.cs-judgment-label {
-  font-size: 11px;
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #805b00;
-  margin-bottom: var(--space-3);
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.cs-judgment p {
-  font-size: var(--text-sm) !important;
-  color: var(--color-label-secondary) !important;
-  line-height: var(--leading-normal) !important;
-  margin: 0 !important;
-}
-
-.cs-judgment p + p {
-  margin-top: var(--space-3) !important;
 }
 
 /* Card Status Tag — overlay on homepage cards */

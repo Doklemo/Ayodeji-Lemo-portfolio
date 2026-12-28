@@ -10,6 +10,24 @@ function loadCursor() {
 cursorMedia.addEventListener('change', loadCursor);
 loadCursor();
 
+// Only the selected project travels between pages. Related studies can link
+// to one another, so matching every named image would animate both covers.
+function selectSharedCover(transition, activation) {
+  if (!transition || !activation?.from?.url || !activation.entry?.url) return;
+  const project = entry => new URL(entry.url).pathname.match(/^\/work\/([\w-]+)(?:\.html)?\/?$/)?.[1];
+  const from = project(activation.from);
+  const to = project(activation.entry);
+  if (!from && !to) return;
+  const back = activation.entry.index < activation.from.index && activation.navigationType === 'traverse';
+  const name = 'cover-' + (back ? from || to : to || from);
+  const others = [...document.querySelectorAll('.card-image-wrapper, .cs-cover-image')]
+    .filter(el => el.style.viewTransitionName !== name);
+  others.forEach(el => el.classList.add('skip-cover-transition'));
+  transition.finished.finally(() => others.forEach(el => el.classList.remove('skip-cover-transition')));
+}
+window.addEventListener('pageswap', event => selectSharedCover(event.viewTransition, event.activation));
+window.addEventListener('pagereveal', event => selectSharedCover(event.viewTransition, window.navigation?.activation));
+
 // Install before the puzzle creates its static copies of the header.
 const themeButton = document.createElement('button');
 themeButton.type = 'button';
@@ -21,11 +39,12 @@ function labelTheme() {
   themeButton.ariaLabel = root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
 }
 labelTheme();
-themeButton.addEventListener('click', () => {
+function changeTheme() {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   labelTheme();
   try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch {}
-});
+}
+themeButton.addEventListener('click', changeTheme);
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -41,6 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
     navLinks.id ||= 'primary-links';
     toggle.setAttribute('aria-controls', navLinks.id);
     function setMenu(open) {
+      if (open) siteNav.classList.remove('nav-away');
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       navLinks.inert = !open && !desktop.matches;
@@ -94,12 +114,34 @@ document.addEventListener('DOMContentLoaded', () => {
     new ResizeObserver(restore).observe(nav);
     document.fonts.ready.then(restore);
 
-    let previous = scrollY;
-    window.addEventListener('scroll', () => {
-      if (Math.abs(scrollY - previous) < 10 && scrollY > 100) return;
-      nav.classList.toggle('nav-away', scrollY > 100 && scrollY > previous);
-      previous = Math.max(0, scrollY);
-    }, { passive: true });
+    // Measure travel from the latest turning point, ignoring overscroll at both edges.
+    const footer = document.querySelector('.site-footer');
+    let anchor = scrollY;
+    let pending = false;
+    function updateHeader() {
+      pending = false;
+      const y = Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight));
+      const overFooter = footer && footer.getBoundingClientRect().top <= 48;
+      const hidden = nav.classList.contains('nav-away');
+      const pinned = nav.matches('.menu-open, :has(:focus-visible)') ||
+        (cursorMedia.matches && nav.matches(':hover'));
+      anchor = hidden ? Math.max(anchor, y) : Math.min(anchor, y);
+      if (pinned || y <= 100 || (hidden ? anchor - y >= 28 : y - anchor >= 56)) {
+        nav.classList.toggle('nav-away', !pinned && y > 100 && !hidden);
+        anchor = y;
+      }
+      nav.classList.toggle('nav--on-dark', Boolean(overFooter));
+    }
+    function queueHeader() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(updateHeader);
+    }
+    window.addEventListener('scroll', queueHeader, { passive: true });
+    window.addEventListener('resize', queueHeader);
+    window.addEventListener('pageshow', queueHeader);
+    nav.addEventListener('focusin', queueHeader);
+    queueHeader();
   }
 
   /* -------------------------------------------------------
@@ -120,6 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateClock();
   }
 
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const copyEmail = document.querySelector('.footer-email button');
   if (copyEmail && navigator.clipboard?.writeText) {
     copyEmail.hidden = false;
@@ -131,6 +174,10 @@ document.addEventListener('DOMContentLoaded', () => {
         copyEmail.textContent = 'Copied ✓';
       } catch {
         copyEmail.textContent = 'Copy failed';
+      }
+      if (!reduceMotion.matches) {
+        copyEmail.animate([{opacity:.5, translate:'0 3px'}, {opacity:1, translate:'0 0'}],
+          {duration:240, easing:'cubic-bezier(.2,.75,.25,1)'});
       }
       resetLabel = setTimeout(() => copyEmail.textContent = 'Copy email', 2200);
     });
@@ -150,6 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ['collab', ['What could we make together?', 'I enjoy teaming up with designers and developers on experiments, plugins and tools for everyday work.', 'Your idea', 'What do you have in mind, and how could I contribute?']],
       ['other', ['Say hello.', 'Have a question about a case study or something I built? Send me a note.', 'Message', 'What’s on your mind?']]
     ]);
+    const errorNote = document.getElementById('contact-error');
     function updatePrompt() {
       [heading.textContent, intro.textContent, label.textContent, message.placeholder] = prompts.get(topic.value) || defaults;
       form.querySelectorAll('[data-topic]').forEach(group => {
@@ -159,8 +207,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (prompts.has(requested)) topic.value = requested;
     updatePrompt();
+    const extra = form.querySelector('.contact-extra');
+    let resizeExtra;
     topic.addEventListener('change', () => {
+      const from = extra.offsetHeight;
+      resizeExtra?.cancel();
       updatePrompt();
+      if (!reduceMotion.matches) {
+        const next = form.querySelector('[data-topic]:not([hidden])');
+        const timing = {duration:300, easing:'cubic-bezier(.22,.8,.2,1)'};
+        for (const node of [heading, intro, label, next].filter(Boolean)) {
+          node.getAnimations().filter(a => a.id === 'prompt').forEach(a => a.cancel());
+          node.animate([{opacity:.25, translate:'0 5px'}, {opacity:1, translate:'0 0'}],
+            {...timing, id:'prompt'});
+        }
+        const to = extra.offsetHeight;
+        if (to !== from) {
+          resizeExtra = extra.animate([
+            {height:from+'px', overflow:'clip'}, {height:to+'px', overflow:'clip'}
+          ], timing);
+        }
+      }
       const url = new URL(location.href);
       url.searchParams.set('type', topic.value);
       history.replaceState(history.state, '', url);
@@ -182,6 +249,8 @@ document.addEventListener('DOMContentLoaded', () => {
       formData.append("access_key", "9bf20111-7a7e-475c-b8fa-126dadeb7d3f");
 
       const submitBtn = form.querySelector('[type="submit"]');
+      errorNote.hidden = true;
+      form.setAttribute('aria-busy','true');
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending…';
@@ -194,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         const result = await response.json();
 
-        if (result.success) {
+        if (response.ok && result.success) {
           if (success) {
             form.hidden = true;
             success.hidden = false;
@@ -213,19 +282,15 @@ document.addEventListener('DOMContentLoaded', () => {
               }
             }, 5000);
           }
-        } else {
-          alert('Something went wrong. Please email me directly.');
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Send message';
-          }
-        }
-      } catch (error) {
-        alert('Something went wrong. Please email me directly.');
+        } else throw new Error('Message rejected');
+      } catch {
+        errorNote.hidden = false;
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = 'Send message';
         }
+      } finally {
+        form.removeAttribute('aria-busy');
       }
     });
 
@@ -274,7 +339,6 @@ document.addEventListener('DOMContentLoaded', () => {
      5. Decorative footer clips stay static until playback succeeds.
      ------------------------------------------------------- */
   const mobilePreview = matchMedia('(hover: none), (max-width: 767px)');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.footer-card video.card-gif').forEach(clip => {
     const card = clip.closest('.footer-card');
     let inView = false;
@@ -306,38 +370,25 @@ document.addEventListener('DOMContentLoaded', () => {
     reduceMotion.addEventListener('change', syncClip);
   });
 
-  /* -------------------------------------------------------
-     6. NAV COLOR ADAPTATION (light ↔ dark backgrounds)
-     ------------------------------------------------------- */
-  const siteNav = document.querySelector('body > .site-nav');
-  const darkSections = document.querySelectorAll('.site-footer');
-
-  if (siteNav && darkSections.length) {
-    const checkNavOverlap = () => {
-      const navRect = siteNav.getBoundingClientRect();
-      const navMid = navRect.top + navRect.height / 2;
-      let onDark = false;
-
-      darkSections.forEach((section) => {
-        const rect = section.getBoundingClientRect();
-        if (navMid >= rect.top && navMid <= rect.bottom) {
-          onDark = true;
-        }
-      });
-
-      siteNav.classList.toggle('nav--on-dark', onDark);
-    };
-
-    window.addEventListener('scroll', checkNavOverlap, { passive: true });
-    checkNavOverlap(); // run on load
-  }
 
   /* -------------------------------------------------------
      7. Homepage tabs
      ------------------------------------------------------- */
   document.querySelectorAll('.tab-list, .cs-carousel-dots').forEach(list => {
     const tabs = [...list.querySelectorAll('.tab-btn, .cs-dot')];
+    function positionMarker(tab, animate) {
+      if (!tab || !tab.offsetWidth) return;
+      list.classList.toggle('moving', animate && !reduceMotion.matches);
+      list.style.setProperty('--tab-left', tab.offsetLeft + 'px');
+      list.style.setProperty('--tab-width', tab.offsetWidth + 'px');
+      list.classList.add('has-marker');
+    }
+    if (list.classList.contains('tab-list')) {
+      const resize = new ResizeObserver(() => positionMarker(list.querySelector('.active'), false));
+      tabs.forEach(tab => resize.observe(tab));
+    }
     function selectTab(selected, animate = false) {
+      positionMarker(selected, animate);
       tabs.forEach(tab => {
         const active = tab === selected;
         tab.classList.toggle('active', active);

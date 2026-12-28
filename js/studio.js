@@ -1,5 +1,6 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const soft = getComputedStyle(document.documentElement).getPropertyValue('--ease-soft').trim() || 'ease-out';
   const one = (root, selector) => root.querySelector(selector);
   function choose(group, index) {
     group.querySelectorAll('button').forEach((button,i) => button.setAttribute('aria-pressed', String(index === i)));
@@ -12,8 +13,10 @@
     }));
   }
   function settle(node, delay = 0) {
-    if (!reduced.matches) node.animate([{opacity:0,translate:'0 10px'}, {opacity:1,translate:'0 0'}],
-      {duration:350,delay,easing:'cubic-bezier(.2,.8,.25,1)',fill:'backwards'});
+    if (reduced.matches) return;
+    node.getAnimations().find(a => a.id === 'settle')?.cancel();
+    node.animate([{opacity:.25,translate:'0 7px'}, {opacity:1,translate:'0 0'}],
+      {id:'settle',duration:340,delay,easing:soft,fill:'backwards'});
   }
 
   function autoAdvance(scene,copy,advance) {
@@ -173,7 +176,7 @@
         const to = board.getBoundingClientRect().height;
         if (Math.abs(to-from)>1) {
           resizeChat = board.animate([{height:from+'px'},{height:to+'px'}],
-            {duration:420,easing:'cubic-bezier(.22,.8,.25,1)'});
+            {duration:460,easing:'cubic-bezier(.4,0,.18,1)'});
         }
       }
     }
@@ -206,6 +209,35 @@
       [payroll,'Savings calculator','I compare the same task before and after a redesign. For payroll teams, a small change can add up over repeated runs. Adjust the slider to see how much time a team saves.']
     ];
     const panels = [...scene.querySelectorAll('.process-panel')];
+    // Measure all descriptions together only when wrapping can change. This keeps
+    // the interactive preview still during autoplay, even at larger text sizes.
+    let measuredWidth;
+    function sizeStageCopy() {
+      const width = copy.clientWidth;
+      if (!width) return;
+      measuredWidth = width;
+      const probe = copy.cloneNode(false);
+      probe.removeAttribute('id');
+      probe.removeAttribute('aria-live');
+      probe.setAttribute('aria-hidden', 'true');
+      Object.assign(probe.style, {
+        position:'absolute', visibility:'hidden', pointerEvents:'none',
+        width:width+'px', minHeight:'0', display:'grid'
+      });
+      for (const [, , description] of stages) {
+        const line = document.createElement('span');
+        line.textContent = description;
+        line.style.gridArea = '1 / 1';
+        probe.append(line);
+      }
+      copy.after(probe);
+      copy.style.minHeight = Math.ceil(probe.getBoundingClientRect().height)+'px';
+      probe.remove();
+    }
+    new ResizeObserver(() => {
+      if (copy.clientWidth !== measuredWidth) sizeStageCopy();
+    }).observe(copy);
+    document.fonts.ready.then(sizeStageCopy);
     const link = one(scene.parentElement,'.studio-link');
     const bonus = one(panels[3],'input');
     // Sample a damped spring from rest for the smaller, tactile responses.
@@ -340,7 +372,7 @@
           node.after(old);
           old.animate([{opacity},{opacity:0}],{duration:150,fill:'forwards'}).onfinish=()=>old.remove();
           node.getAnimations().forEach(a=>a.cancel());
-          node.animate([{opacity:0,translate:'0 5px'},{opacity:1,translate:'0 0'}],{delay:70,duration:260,fill:'backwards',easing:'cubic-bezier(.22,.8,.2,1)'});
+          node.animate([{opacity:0,translate:'0 5px'},{opacity:1,translate:'0 0'}],{delay:70,duration:320,fill:'backwards',easing:soft});
         }
       }
       copy.textContent = description;
@@ -446,7 +478,7 @@
     const dots = one(wire,'path'), marker = one(wire,'circle'), ink = one(wire,'linearGradient');
     let frame, previous, rx, ry, cx, cy, titleY, titleEdge, titleTop, gutter, bottom;
     const millisecondsPerTool = 5200;
-    let sinceHover = 1;
+    let speed = 1;
     const nearestTool = () => Math.round(position) % keys.length;
     const previewing = () => hovered || previewTimer !== undefined;
 
@@ -537,20 +569,24 @@
     function tick(now) {
       const delta = previous ? Math.min(now-previous,64) : 0;
       previous = now;
-      // Critically damped return to cruising speed, without catching up lost time.
-      sinceHover = Math.min(1,sinceHover + delta/1000);
-      const advance = delta * (1-(1+24*sinceHover)*Math.exp(-24*sinceHover));
+      // Integrate the velocity envelope so the orbit travels the same distance at any refresh rate.
+      const tau = hovered ? 38 : 115;
+      const target = hovered ? 0 : 1;
+      const change = (target - speed) * (1 - Math.exp(-delta / tau));
+      const advance = target * delta - change * tau;
+      speed += change;
       drift += advance;
       position = (position + advance / millisecondsPerTool) % keys.length;
       if (!previewing()) select(nearestTool());
       draw();
-      frame = requestAnimationFrame(tick);
+      if (hovered && speed < .01) speed = 0;
+      else frame = requestAnimationFrame(tick);
     }
     function sync() {
       cancelAnimationFrame(frame);
       previous = 0;
       context.setAttribute('aria-live',previewing() || reduced.matches ? 'polite' : 'off');
-      if (!compact.matches && visible && !hovered && !reduced.matches && !document.hidden) frame = requestAnimationFrame(tick);
+      if (!compact.matches && visible && (!hovered || speed > 0) && !reduced.matches && !document.hidden) frame = requestAnimationFrame(tick);
     }
     function endPreview() {
       previewTimer = undefined;
@@ -625,7 +661,6 @@
       button.addEventListener('pointerenter', event => {
         if (event.pointerType !== 'mouse') return;
         hovered = true;
-        sinceHover = 0;
         sync();
         inspect(i);
       });
@@ -674,12 +709,30 @@
   const modal = document.querySelector('.demo-window');
   const body = one(modal,'.demo-body');
   const close = one(modal,'.demo-head button');
-  close.addEventListener('click', () => modal.close());
-  modal.addEventListener('close', () => body.replaceChildren());
+  let exit;
+  function dismissDemo() {
+    if (!modal.open || exit) return;
+    if (reduced.matches) return modal.close();
+    modal.classList.add('leaving');
+    exit = modal.animate([{opacity:0, translate:'0 8px', scale:.985}],
+      {duration:160, easing:'cubic-bezier(.4,0,1,1)', fill:'forwards'});
+    exit.onfinish = () => modal.close();
+  }
+  close.addEventListener('click', dismissDemo);
+  modal.addEventListener('cancel', event => {
+    event.preventDefault();
+    dismissDemo();
+  });
+  modal.addEventListener('close', () => {
+    exit?.cancel();
+    exit = null;
+    modal.classList.remove('leaving');
+    body.replaceChildren();
+  });
   modal.addEventListener('click', e => {
     if (e.target !== modal) return;
     const box = modal.getBoundingClientRect();
-    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) modal.close();
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dismissDemo();
   });
   // Illustrations use the same viewBox so the scene can crop on small screens.
   function sceneArt(market) {
@@ -730,7 +783,10 @@
       names.map(name => '<button type="button">' + name + '</button>').join('') + '</div>';
     const group = one(body,'.studio-switch');
     const result = one(body,'.sample-output');
-    const change = i => { render(i,result); };
+    const change = i => {
+      render(i,result);
+      if (modal.open) settle(result);
+    };
     switches(group,change);
     choose(group,0);
     change(0);
@@ -803,7 +859,10 @@
     body.onchange = null;
     demos[modal.dataset.project]();
   }
-  resetDemo.addEventListener('click',loadDemo);
+  resetDemo.addEventListener('click', () => {
+    loadDemo();
+    settle(body);
+  });
   document.querySelectorAll('[data-demo]').forEach(button => {
     button.hidden = false;
     button.addEventListener('click', () => {
@@ -816,7 +875,10 @@
       modal.dataset.project = button.dataset.demo;
       loadDemo();
       modal.showModal();
-      settle(modal);
+      if (!reduced.matches) {
+        modal.animate([{opacity:0, translate:'0 14px', scale:.975},
+          {opacity:1, translate:'0 0', scale:1}], {duration:360, easing:soft});
+      }
     });
   });
 })();

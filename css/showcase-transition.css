@@ -1,9 +1,12 @@
 /* Cross-document shared covers. Ordinary links remain the fallback. */
+.skip-cover-transition { view-transition-name: none !important; }
+[id^="project-"][data-project] { scroll-margin-top: calc(var(--nav-height) + 48px); }
+html:has([data-project]:target) { scroll-behavior: auto; }
 @media (prefers-reduced-motion:no-preference) {
   @view-transition { navigation:auto; }
   ::view-transition-group(*) {
-    animation-duration:500ms;
-    animation-timing-function:cubic-bezier(.22,.75,.24,1);
+    animation-duration:480ms;
+    animation-timing-function:cubic-bezier(.32,.02,.16,1);
   }
   ::view-transition-group(root) { animation-duration:220ms; }
   ::view-transition-old(*), ::view-transition-new(*) { height:100%; object-fit:cover; }

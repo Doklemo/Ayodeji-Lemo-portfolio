@@ -118,23 +118,25 @@
   }
 
   function assemble() {
-    counter.animate({ opacity: [1, 0] }, { duration: 280, fill: 'forwards' });
-    const stagger = Math.min(135, Math.round(1900 / (pieces.length - 1)));
+    const fade = 'cubic-bezier(.4, 0, .2, 1)';
+    counter.animate({ opacity: [1, 0] }, { duration: 300, easing: fade, fill: 'forwards' });
+    // Keep the assembly window steady while allowing each piece time to settle.
+    const stagger = Math.min(135, 1780 / Math.max(1, pieces.length - 1));
     const arrivals = pieces.map(({ piece, spread }, index) => {
       piece.style.zIndex = String(index + 1);
       return piece.animate({
         transform: [spread, 'translate(0, 0) rotate(0deg) scale(1)'],
       }, {
         delay: index * stagger,
-        duration: 420,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        duration: 540,
+        easing: 'cubic-bezier(.24, .08, .16, 1)',
         fill: 'forwards',
       }).finished;
     });
 
     Promise.all(arrivals).then(() => {
       if (dismissed) return;
-      entrance.animate({ opacity: [1, 0] }, { duration: 180, fill: 'forwards' }).finished.then(dismiss, dismiss);
+      entrance.animate({ opacity: [1, 0] }, { duration: 220, easing: fade, fill: 'forwards' }).finished.then(dismiss, dismiss);
     }, dismiss);
   }
 
@@ -160,7 +162,7 @@
   const start = performance.now();
   let previousProgress = 0;
   function tick(now) {
-    const progress = Math.min(100, Math.floor(100 * (now - start) / loadingDuration));
+    const progress = Math.min(100, Math.floor(100 * Math.max(0, now - start) / loadingDuration));
     if (progress !== previousProgress) {
       counter.textContent = `${progress}%`;
       previousProgress = progress;

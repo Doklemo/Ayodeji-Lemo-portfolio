@@ -74,6 +74,16 @@
 
 /* Reduced Motion Overrides */
 @media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn:hover, .card:hover, .card:hover .card-image img,
+  .site-nav .nav-links li:last-child a:hover {
+    transform: none;
+  }
+
   .animate-fade-up {
     animation: none;
     opacity: 1;

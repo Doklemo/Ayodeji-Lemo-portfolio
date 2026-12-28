@@ -77,4 +77,18 @@
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-slow: 320ms;
+  --duration-normal: 380ms;
+  --ease-spring: cubic-bezier(.2,.85,.32,1.09);
+  --ease-follow: cubic-bezier(.2,.75,.25,1);
+  --ease-soft: cubic-bezier(.24,.78,.28,1);
+}
+
+/* From-rest D3 Motion curves sampled at 5% intervals, with Bézier fallbacks above. */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    /* follow 900/50, settle 280/22, soft 260/24 */
+    --ease-follow: linear(0, 0.045, 0.151, 0.282, 0.417, 0.544, 0.655, 0.747, 0.822, 0.879, 0.923, 0.954, 0.976, 0.991, 1, 1.005, 1.008, 1.009, 1.009, 1.008, 1);
+    --ease-spring: linear(0, 0.06, 0.2, 0.374, 0.549, 0.706, 0.834, 0.93, 0.997, 1.038, 1.058, 1.065, 1.061, 1.052, 1.041, 1.03, 1.02, 1.011, 1.005, 1, 1);
+    --ease-soft: linear(0, 0.046, 0.156, 0.295, 0.441, 0.578, 0.697, 0.796, 0.874, 0.933, 0.974, 1.002, 1.019, 1.027, 1.03, 1.029, 1.026, 1.022, 1.018, 1.014, 1);
+  }
 }

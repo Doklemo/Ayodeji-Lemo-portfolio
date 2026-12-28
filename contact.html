@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/showcase-transition.css">
   <link rel="stylesheet" href="css/pages/contact.css">
   <!-- Custom Cursor -->
 
@@ -99,23 +100,26 @@
                   <option value="other">Something else</option>
                 </select>
               </div>
-              <div class="form-group" data-topic="fulltime" hidden>
-                <label for="company" class="form-label">Company (optional)</label>
-                <input id="company" name="company" class="form-input" autocomplete="organization" disabled>
-              </div>
-              <div class="form-group" data-topic="freelance" hidden>
-                <label for="timeline" class="form-label">Timeline (optional)</label>
-                <input id="timeline" name="timeline" class="form-input" placeholder="A rough launch date is fine" disabled>
-              </div>
-              <div class="form-group" data-topic="collab" hidden>
-                <label for="reference" class="form-label">Project link (optional)</label>
-                <input id="reference" name="reference" class="form-input" inputmode="url" placeholder="A brief, prototype or website" disabled>
+              <div class="contact-extra">
+                <div class="form-group" data-topic="fulltime" hidden>
+                  <label for="company" class="form-label">Company (optional)</label>
+                  <input id="company" name="company" class="form-input" autocomplete="organization" disabled>
+                </div>
+                <div class="form-group" data-topic="freelance" hidden>
+                  <label for="timeline" class="form-label">Timeline (optional)</label>
+                  <input id="timeline" name="timeline" class="form-input" placeholder="A rough launch date is fine" disabled>
+                </div>
+                <div class="form-group" data-topic="collab" hidden>
+                  <label for="reference" class="form-label">Project link (optional)</label>
+                  <input id="reference" name="reference" class="form-input" inputmode="url" placeholder="A brief, prototype or website" disabled>
+                </div>
               </div>
               <div class="form-group">
                 <label for="message" class="form-label">Message</label>
                 <textarea id="message" name="message" class="form-input form-textarea" placeholder="Tell me about what you're working on…" required rows="5"></textarea>
               </div>
               <button type="submit" class="btn btn-primary btn-full" id="submit-btn">Send message</button>
+              <p id="contact-error" role="alert" hidden>Message couldn’t be sent. Try again or email <a href="mailto:dejilemo@gmail.com">dejilemo@gmail.com</a>.</p>
             </form>
             <div class="contact-success" id="contact-success" role="status" tabindex="-1" hidden>
               <div class="success-icon" aria-hidden="true">✓</div>

@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/showcase-transition.css">
   <!-- Custom Cursor -->
 
   <style>
@@ -207,15 +208,16 @@
       text-decoration: none;
       display: block;
       border: 1px solid rgba(255,255,255,0.08);
-      transition: transform 0.35s cubic-bezier(0.22,1,0.36,1),
+      transition: transform 360ms var(--ease-soft), rotate 220ms var(--ease-follow), scale 390ms var(--ease-spring),
                   box-shadow 0.35s cubic-bezier(0.22,1,0.36,1),
                   border-color 0.25s;
       cursor: pointer;
-      group: true;
+
     }
 
+    .game-card:active { scale: .985; transition-duration:120ms; }
     .game-card:hover {
-      transform: translateY(-8px) scale(1.01);
+      transform: translateY(-5px) scale(1.008);
       border-color: rgba(255,255,255,0.16);
     }
 
@@ -437,6 +439,10 @@
     @media (max-width: 480px) {
       .game-card-inner { padding: 28px 22px 22px; }
       .game-card-title { font-size: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pg-hero::before, .pg-hero::after, .pg-hero *, .pg-hero *::before, .pg-hero *::after { animation: none !important; }
+      .game-card { transform: none !important; scale:none !important; }
     }
   </style>
   <script src="js/theme.js"></script>
@@ -757,10 +763,18 @@
 
   <script>
     /* Subtle parallax on hero orbs via mouse move */
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    motionPreference.addEventListener('change', () => {
+      const hero = document.querySelector('.pg-hero');
+      hero.style.removeProperty('--mx');
+      hero.style.removeProperty('--my');
+      document.querySelectorAll('.game-card').forEach(card => card.style.removeProperty('rotate'));
+    });
     (function () {
       const hero = document.querySelector('.pg-hero');
-      if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!hero) return;
       hero.addEventListener('mousemove', function (e) {
+        if (motionPreference.matches) return;
         const rect = hero.getBoundingClientRect();
         const cx = (e.clientX - rect.left) / rect.width - 0.5;
         const cy = (e.clientY - rect.top)  / rect.height - 0.5;
@@ -777,13 +791,14 @@
           if (!hovered) { SFX.hover(); hovered = true; }
         });
         card.addEventListener('mousemove', function (e) {
+          if (motionPreference.matches) return;
           const rect = card.getBoundingClientRect();
           const x = (e.clientX - rect.left) / rect.width - 0.5;
           const y = (e.clientY - rect.top)  / rect.height - 0.5;
-          card.style.transform = `translateY(-8px) scale(1.01) rotateX(${-y * 4}deg) rotateY(${x * 4}deg)`;
+          card.style.rotate = `${-y} ${x} 0 ${Math.hypot(x,y)*3}deg`;
         });
         card.addEventListener('mouseleave', function () {
-          card.style.transform = '';
+          card.style.rotate = '';
           hovered = false;
         });
         card.addEventListener('click', function () {

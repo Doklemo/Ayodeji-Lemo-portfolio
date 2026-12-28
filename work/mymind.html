@@ -68,27 +68,26 @@
   <!-- Back Navigation -->
   <nav class="cs-back" aria-label="Breadcrumb">
     <div class="container">
-      <a href="javascript:history.back()" class="cs-back-link">← Back</a>
+      <a href="../work#project-mymind" class="cs-back-link">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M17 10H3m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        All work
+      </a>
     </div>
   </nav>
 
   <main id="main" tabindex="-1">
 
     <!-- ── Case Study Header ── -->
-    <header class="cs-header">
+    <header class="cs-header" data-enter>
       <div class="container">
         <div class="cs-header-grid">
-
-          <!-- Left: Meta -->
+          <div class="cs-header-content">
+            <h1 class="cs-title">Mymind</h1>
+            <p class="cs-subtitle">I designed a mental health landing page to help people explore support options at their own pace.</p>
+          </div>
           <div class="cs-meta">
-            <div class="cs-meta-item">
-              <span class="text-label">Company</span>
-              <span class="cs-meta-value">Mymind</span>
-            </div>
-            <div class="cs-meta-item">
-              <span class="text-label">Product</span>
-              <span class="cs-meta-value">Mental Health Platform</span>
-            </div>
             <div class="cs-meta-item">
               <span class="text-label">Role</span>
               <span class="cs-meta-value">Product Designer</span>
@@ -99,24 +98,13 @@
             </div>
             <div class="cs-meta-item">
               <span class="text-label">Platform</span>
-              <span class="cs-meta-value">Web Platform</span>
+              <span class="cs-meta-value">Web</span>
             </div>
             <div class="cs-meta-item">
               <span class="text-label">Status</span>
-              <span class="cs-status-badge cs-status-badge--shipped">Shipped · Client Work</span>
+              <span class="cs-meta-value">Shipped client project</span>
             </div>
           </div>
-
-          <!-- Right: Title + description -->
-          <div class="cs-header-content">
-            <div class="cs-tags">
-              <span class="tag">Landing Page</span>
-              <span class="tag">Health Tech</span>
-            </div>
-            <h1 class="cs-title">Mymind — Redefining Mental Wellness</h1>
-            <p class="cs-subtitle">Redefining Mental Wellness Through Empathetic Design.</p>
-          </div>
-
         </div>
       </div>
     </header>
@@ -136,7 +124,7 @@
 
         <!-- The Challenge -->
         <div class="cs-row">
-          <span class="cs-row-label">The Challenge</span>
+          <h2 class="cs-row-label">The Challenge</h2>
           <div class="cs-row-content">
             <p>Most mental health platforms fail at the first hurdle—they feel clinical, transactional, and emotionally distant. For users already navigating vulnerability, these experiences create additional barriers rather than building trust.</p>
             <p>I set out to answer: <em>How might we create a digital mental wellness experience that feels genuinely supportive while delivering robust functionality?</em></p>
@@ -145,7 +133,7 @@
 
         <!-- Research & Strategic Approach -->
         <div class="cs-row">
-          <span class="cs-row-label">Approach</span>
+          <h2 class="cs-row-label">Approach</h2>
           <div class="cs-row-content">
             <p>Through qualitative research—including user interviews and community listening—I identified a critical insight: <strong>people seeking mental health support need to feel emotionally safe before they can engage functionally.</strong></p>
             <p>Existing platforms prioritized features over feelings. Users consistently described wanting warmth, understanding, and authenticity—not another sterile healthcare interface.</p>
@@ -154,14 +142,14 @@
 
         <!-- Design Process -->
         <div class="cs-row">
-          <span class="cs-row-label">Design Process</span>
+          <h2 class="cs-row-label">Design Process</h2>
           <div class="cs-row-content">
             <p><strong>Information Architecture & User Flows</strong></p>
             <p>I mapped the complete user journey, identifying moments of hesitation and opportunities for reassurance. This informed a clear 4-step onboarding that reduces cognitive load during an already emotional experience.</p>
-            
+
             <p><strong>Interface Design & Emotional Resonance</strong></p>
             <p>Working collaboratively with other designers, I developed and refined core pages: homepage, therapist profiles, feature sections, and "how it works" flows. Every decision—from microcopy tone to visual hierarchy—was tested against our north star: <em>Does this build trust?</em></p>
-            
+
             <p><strong>Purposeful Motion Design</strong></p>
             <p>I integrated subtle animations and transitions that guide attention without distraction. Each interaction serves the dual purpose of usability and emotional comfort.</p>
           </div>
@@ -169,7 +157,7 @@
 
         <!-- Outcomes & Impact -->
         <div class="cs-row">
-          <span class="cs-row-label">Outcomes & Impact</span>
+          <h2 class="cs-row-label">Outcomes & Impact</h2>
           <div class="cs-row-content">
             <p>Mymind demonstrates how thoughtful design can transform mental health support from transactional to relational. The platform balances modern UX patterns with genuine emotional intelligence.</p>
             <p><strong>Key Design Decisions:</strong></p>
@@ -200,13 +188,13 @@
       <div class="container">
         <div class="cs-next-header">
           <h2 class="cs-next-title">Up next</h2>
-          <a href="../work" class="cs-next-btn">All works ↗</a>
+          <a href="../work#project-mymind" class="cs-next-btn">All work ↗</a>
         </div>
         <div class="grid-work">
           <!-- Card 1: Reliance HMO -->
           <article class="card" data-domain="fintech">
             <a href="reliance" class="card-link">
-              <div class="card-image-wrapper">
+              <div class="card-image-wrapper" style="view-transition-name: cover-reliance">
                 <div class="card-image">
                   <img width="1440" height="1024" src="../img/Reliance/Header.webp" alt="Reliance Project Cover" loading="lazy" decoding="async">
                 </div>
@@ -214,7 +202,7 @@
                   <span class="overlay-tag">Landing page</span>
                   <span class="overlay-tag tag-light">Redesign</span>
                 </div>
-                <span class="card-status-tag card-status-tag--exploration">Visual Exploration</span>
+                <span class="card-status-tag card-status-tag--exploration">Design concept</span>
                 <div class="card-overlay-arrow">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M5 12h14m-7-7 7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
@@ -234,7 +222,7 @@
           <!-- Card 2: Gladys AI -->
           <article class="card" data-domain="health">
             <a href="gladys" class="card-link">
-              <div class="card-image-wrapper">
+              <div class="card-image-wrapper" style="view-transition-name: cover-gladys">
                 <div class="card-image">
                   <img width="1440" height="1080" src="../img/Gladys/Cover image.webp" alt="Gladys AI Project Cover" loading="lazy" decoding="async">
                 </div>
@@ -359,6 +347,7 @@
   </footer>
 
   <script src="../js/main.js" defer></script>
+  <script src="../js/case-study.js" defer></script>
 </body>
 
 </html>

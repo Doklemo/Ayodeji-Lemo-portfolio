@@ -21,7 +21,7 @@
     'img/previews/rain-3.webp',
   ];
   const loadingDuration = 3000;
-  const rainSettleDuration = 320;
+  const rainSettleDuration = 480;
   const tiles = [];
   const strips = [];
   let decoded = 0;
@@ -216,26 +216,28 @@
         `translate(${x - left}px, ${y - top}px) scale(${tileWidth / targetWidth}, ${tileHeight / targetHeight})`,
         'translate(0px, 0px) scale(1, 1)',
       ],
-    }, { ...timeline, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+    }, { ...timeline, easing: 'cubic-bezier(.26, .04, .12, 1)' });
     tileImage.animate([
       { opacity: 1 },
       { opacity: 1, offset: 0.24 },
       { opacity: 0, offset: 0.75 },
       { opacity: 0 },
     ], timeline);
-    tile.animate([{ opacity: 1 }, { opacity: 1, offset: 0.82 }, { opacity: 0 }], timeline);
+    // Bring the real card fully into view before the matching overlay dissolves.
+    tile.animate([{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], timeline);
     destinationAnimations.push(
-      target.image.animate([{ opacity: 0 }, { opacity: 0, offset: 0.82 }, { opacity: 1 }], timeline)
+      target.image.animate([{ opacity: 0 }, { opacity: 0, offset: 0.6 },
+        { opacity: 1, offset: 0.8 }, { opacity: 1 }], timeline)
     );
     return handoff.finished;
   }
 
   function revealHomepage() {
     document.dispatchEvent(new Event("rainreveal"));
-    const timeline = { duration: 560, fill: 'both' };
+    const timeline = { duration: 720, fill: 'both' };
     const rainFade = scene.animate({ opacity: [1, 0] }, {
       ...timeline,
-      easing: 'cubic-bezier(0.4, 0, 0.4, 1)',
+      easing: 'cubic-bezier(.42, 0, .32, 1)',
     });
 
     if (!revealTiles.length) {
@@ -254,10 +256,12 @@
   }
 
   function tick(now) {
-    const elapsed = Math.min(now - start, loadingDuration);
+    const elapsed = Math.min(Math.max(0, now - start), loadingDuration);
     const progress = Math.min(100, Math.floor(100 * elapsed / loadingDuration));
     const settling = Math.max(0, elapsed - (loadingDuration - rainSettleDuration));
-    const rainElapsed = elapsed - settling ** 2 / (2 * rainSettleDuration);
+    // Integrate a smoothstep slowdown so both acceleration and speed end at zero.
+    const u = settling / rainSettleDuration;
+    const rainElapsed = elapsed - rainSettleDuration * u ** 3 * (1 - u / 2);
     if (tiles.length) drawRain(rainElapsed, progress === 100);
 
     if (progress !== previousProgress) {

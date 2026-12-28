@@ -68,23 +68,27 @@
   <!-- Back Navigation -->
   <nav class="cs-back" aria-label="Breadcrumb">
     <div class="container">
-      <a href="javascript:history.back()" class="cs-back-link">← Back</a>
+      <a href="../work#project-kerashopper" class="cs-back-link">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M17 10H3m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        All work
+      </a>
     </div>
   </nav>
 
   <main id="main" tabindex="-1">
 
     <!-- ── Case Study Header ── -->
-    <header class="cs-header">
+    <header class="cs-header" data-enter>
       <div class="container">
         <div class="cs-header-grid">
-
-          <!-- Left: Meta -->
+          <div class="cs-header-content">
+            <h1 class="cs-title">KeraShopper</h1>
+            <p class="cs-subtitle">I built a shopping app for a professional shopper in Lagos to sort client lists, track purchases and calculate profit at the market.</p>
+            <a class="cs-live" href="https://kera-shopper.vercel.app/" target="_blank" rel="noopener">Visit live app ↗</a>
+          </div>
           <div class="cs-meta">
-            <div class="cs-meta-item">
-              <span class="text-label">Product</span>
-              <span class="cs-meta-value">KeraShopper</span>
-            </div>
             <div class="cs-meta-item">
               <span class="text-label">Role</span>
               <span class="cs-meta-value">Product Designer</span>
@@ -99,23 +103,9 @@
             </div>
             <div class="cs-meta-item">
               <span class="text-label">Status</span>
-              <span class="cs-status-badge cs-status-badge--shipped">Shipped · Personal Project</span>
+              <span class="cs-meta-value">Shipped personal project</span>
             </div>
           </div>
-
-          <!-- Right: Title + description -->
-          <div class="cs-header-content">
-            <div class="cs-tags">
-              <span class="tag">Product Design</span>
-              <span class="tag">PWA</span>
-            </div>
-            <h1 class="cs-title">KeraShopper</h1>
-            <p class="cs-subtitle">A mobile-first PWA built to streamline the entire workflow of a professional market errand shopper in Lagos, Nigeria.</p>
-            <div style="margin-top: 16px;">
-              <a href="https://kera-shopper.vercel.app/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--color-label-primary); text-decoration: underline; text-underline-offset: 4px;">Visit live app ↗</a>
-            </div>
-          </div>
-
         </div>
       </div>
     </header>
@@ -135,7 +125,7 @@
 
         <!-- Overview -->
         <div class="cs-row">
-          <span class="cs-row-label">Overview</span>
+          <h2 class="cs-row-label">Overview</h2>
           <div class="cs-row-content">
             <p>My wife runs a market errand shopping service in Lagos. She receives food item orders via WhatsApp, physically shops at a busy outdoor market, packages everything by client, and arranges delivery. Her workflow was entirely manual: paper lists, mental arithmetic, and memory-based tracking.</p>
             <p>This led to frequent mistakes, forgotten items when shopping for multiple clients, pricing errors, and no visibility into actual profit after expenses. She needed a tool built specifically for her reality — not a generic shopping app.</p>
@@ -144,7 +134,7 @@
 
         <!-- The Problem -->
         <div class="cs-row">
-          <span class="cs-row-label">User Challenges</span>
+          <h2 class="cs-row-label">User Challenges</h2>
           <div class="cs-row-content">
             <ul>
               <li>Manual list management across multiple clients</li>
@@ -158,7 +148,7 @@
         </div>
 
         <div class="cs-row">
-          <span class="cs-row-label">Technical Constraints</span>
+          <h2 class="cs-row-label">Technical Constraints</h2>
           <div class="cs-row-content">
             <ul>
               <li>Must work offline (unreliable market connectivity)</li>
@@ -173,26 +163,26 @@
 
         <!-- Research -->
         <div class="cs-row">
-          <span class="cs-row-label">User Research</span>
+          <h2 class="cs-row-label">User Research</h2>
           <div class="cs-row-content">
             <p>I shadowed my wife through three full shopping days, observing her actual workflow in the market. Key insights emerged:</p>
             <div style="margin-top: 32px;">
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px;">Paper-First Workflow</h2>
+              <h3 class="cs-subheading">Paper-First Workflow</h3>
               <p>She rewrites WhatsApp lists on paper, reorganizing by memory of where items are in the market.</p>
-              
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; margin-top: 24px;">Mental Arithmetic</h2>
+
+              <h3 class="cs-subheading">Mental Arithmetic</h3>
               <p>All pricing calculations done in her head while negotiating with vendors.</p>
-              
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; margin-top: 24px;">Spatial Memory</h2>
+
+              <h3 class="cs-subheading">Spatial Memory</h3>
               <p>Shopping route is optimized by physical market layout, not item categories.</p>
-              
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; margin-top: 24px;">Item Staging</h2>
+
+              <h3 class="cs-subheading">Item Staging</h3>
               <p>Purchased items stored at multiple stalls while continuing to shop.</p>
-              
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; margin-top: 24px;">Post-Shopping Sorting</h2>
+
+              <h3 class="cs-subheading">Post-Shopping Sorting</h3>
               <p>All items sorted and packaged by client after shopping is complete.</p>
-              
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; margin-top: 24px;">Blind Profit</h2>
+
+              <h3 class="cs-subheading">Blind Profit</h3>
               <p>No clear view of profit until the end of the day, after all expenses.</p>
             </div>
           </div>
@@ -200,17 +190,17 @@
 
         <!-- Design Principles -->
         <div class="cs-row">
-          <span class="cs-row-label">Design Principles</span>
+          <h2 class="cs-row-label">Design Principles</h2>
           <div class="cs-row-content">
             <p>Based on my research, I established three core design principles that guided every decision:</p>
             <div style="margin-top: 32px;">
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px;">Offline-First Architecture</h2>
+              <h3 class="cs-subheading">Offline-First Architecture</h3>
               <p>All data must work without internet. Markets don't have reliable WiFi, and her phone signal drops constantly inside covered market areas.</p>
-              
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; margin-top: 24px;">One-Handed Optimization</h2>
+
+              <h3 class="cs-subheading">One-Handed Optimization</h3>
               <p>Primary actions in the bottom 40% of the screen, minimum 56px touch targets, swipe gestures for common tasks.</p>
-              
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; margin-top: 24px;">Dual Mental Models</h2>
+
+              <h3 class="cs-subheading">Dual Mental Models</h3>
               <p>Support both category-based thinking (Fruits, Vegetables) and spatial memory (market route order) for list organization.</p>
             </div>
           </div>
@@ -218,10 +208,10 @@
 
         <!-- Features -->
         <div class="cs-row">
-          <span class="cs-row-label">Features</span>
+          <h2 class="cs-row-label">Features</h2>
           <div class="cs-row-content">
             <div style="margin-bottom: 32px;">
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 12px;">Single Order Management</h2>
+              <h3 class="cs-subheading">Single Order Management</h3>
               <ul>
                 <li>Order entry with client name & item list</li>
                 <li>Real-time subtotal & service charge calculation</li>
@@ -232,9 +222,9 @@
                 <li>Delivery details capture</li>
               </ul>
             </div>
-            
+
             <div>
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 12px;">Multi-Order Features</h2>
+              <h3 class="cs-subheading">Multi-Order Features</h3>
               <ul>
                 <li>Combine 2+ client orders into one master list</li>
                 <li>Client name labels on each item</li>
@@ -249,7 +239,7 @@
 
         <!-- Tech -->
         <div class="cs-row">
-          <span class="cs-row-label">Technology Decisions</span>
+          <h2 class="cs-row-label">Technology Decisions</h2>
           <div class="cs-row-content">
             <p>I chose a PWA over native apps to avoid app store complexity and enable instant updates. The offline-first architecture ensures reliability in low-connectivity environments.</p>
           </div>
@@ -257,25 +247,25 @@
 
         <!-- Results -->
         <div class="cs-row">
-          <span class="cs-row-label">Measured Results</span>
+          <h2 class="cs-row-label">Measured Results</h2>
           <div class="cs-row-content">
             <div style="margin-top: 0;">
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px;">60% Faster Prep</h2>
+              <h3 class="cs-subheading">60% Faster Prep</h3>
               <p>Order preparation reduced from 15 minutes to under 5 minutes per order.</p>
-              
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; margin-top: 24px;">Zero Errors</h2>
+
+              <h3 class="cs-subheading">Zero Errors</h3>
               <p>100% calculation accuracy across 30-day usage period with 50+ orders.</p>
-              
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; margin-top: 24px;">3x Order Capacity</h2>
+
+              <h3 class="cs-subheading">3x Order Capacity</h3>
               <p>Successfully handles 3 concurrent client orders with no item mix-ups.</p>
-              
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; margin-top: 24px;">Clear Profit View</h2>
+
+              <h3 class="cs-subheading">Clear Profit View</h3>
               <p>Real-time profit visibility enables better pricing and expense decisions.</p>
-              
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; margin-top: 24px;">True Offline Mode</h2>
+
+              <h3 class="cs-subheading">True Offline Mode</h3>
               <p>App functions fully in market with zero connectivity issues.</p>
-              
-              <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; margin-top: 24px;">8/10 Ease of Use</h2>
+
+              <h3 class="cs-subheading">8/10 Ease of Use</h3>
               <p>User self-reports high satisfaction after 2 weeks of daily use.</p>
             </div>
           </div>
@@ -283,7 +273,7 @@
 
         <!-- Reflection -->
         <div class="cs-row">
-          <span class="cs-row-label">What I Learned</span>
+          <h2 class="cs-row-label">What I Learned</h2>
           <div class="cs-row-content">
             <p><strong>Design for actual context, not ideal conditions.</strong> My initial designs assumed reliable internet and two-handed use. Observing real use revealed the need for offline-first and one-handed optimization.</p>
             <p><strong>Support multiple mental models.</strong> Users think about the same data in different ways at different times. Category sort works for order entry; route sort works in the market.</p>
@@ -300,13 +290,13 @@
       <div class="container">
         <div class="cs-next-header">
           <h2 class="cs-next-title">Up next</h2>
-          <a href="../work" class="cs-next-btn">All works ↗</a>
+          <a href="../work#project-kerashopper" class="cs-next-btn">All work ↗</a>
         </div>
         <div class="grid-work">
           <!-- Card 1: Workskuad Payroll -->
           <article class="card" data-domain="hr">
             <a href="workskuad-payroll" class="card-link">
-              <div class="card-image-wrapper">
+              <div class="card-image-wrapper" style="view-transition-name: cover-workskuad-payroll">
                 <div class="card-image">
                   <img width="1440" height="1024" src="../img/Workskuad Payroll/Cover image.webp" alt="Workskuad Payroll Project Cover" loading="lazy" decoding="async">
                 </div>
@@ -334,7 +324,7 @@
           <!-- Card 2: Workskuad Talent -->
           <article class="card" data-domain="hr">
             <a href="workskuad-talent" class="card-link">
-              <div class="card-image-wrapper">
+              <div class="card-image-wrapper" style="view-transition-name: cover-workskuad-talent">
                 <div class="card-image">
                   <img width="1440" height="900" src="../img/Workskuad Talent/Cover image.webp" alt="Workskuad Talent Project Cover" loading="lazy" decoding="async">
                 </div>
@@ -459,6 +449,7 @@
   </footer>
 
   <script src="../js/main.js" defer></script>
+  <script src="../js/case-study.js" defer></script>
 </body>
 
 </html>

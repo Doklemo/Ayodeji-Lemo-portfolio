@@ -147,9 +147,6 @@
       outline: 2px solid rgba(167,139,250,0.5);
       cursor: pointer;
     }
-    .puzzle-tile.sliding {
-      transition: transform 0.22s cubic-bezier(0.22,1,0.36,1);
-    }
 
     /* solved overlay */
     .puzzle-solved-overlay {
@@ -260,6 +257,10 @@
       .puzzle-side { min-width: unset; width: 100%; }
       .puzzle-reference { max-width: 300px; margin: 0 auto; }
       .puzzle-reference img { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .confetti-container { display: none; }
+      .char-btn:hover, .puzzle-tile:hover:not(.empty-tile), .btn-puzzle--primary:hover { transform: none; }
     }
   </style>
 </head>
@@ -419,7 +420,8 @@
     let moveCount = 0;
     let timerInterval = null;
     let timerSeconds = 0;
-    let isLocked = false;   // prevent moves during animation
+    let isLocked = false;
+    let winTimeout;
     let isSolved = false;
     let bestMoves = {};
 
@@ -548,7 +550,10 @@
 
           tile.addEventListener('click', () => handleTileClick(parseInt(tile.dataset.index)));
           tile.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') handleTileClick(parseInt(tile.dataset.index));
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleTileClick(Number(tile.dataset.index));
+            }
           });
 
           // Highlight movable tiles
@@ -578,19 +583,34 @@
 
       SFX.slide();
       const empty = tiles.indexOf(0);
-      // Swap
+      const tile = board.querySelector('[data-index="' + idx + '"]');
+      const focused = tile === document.activeElement;
+      const start = tile.getBoundingClientRect();
       [tiles[idx], tiles[empty]] = [tiles[empty], tiles[idx]];
       moveCount++;
       updateStats();
       renderBoard();
 
+      const moved = board.querySelector('[data-index="' + empty + '"]');
+      if (focused) moved.focus({ preventScroll: true });
+      const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220;
+      if (duration) {
+        const end = moved.getBoundingClientRect();
+        moved.animate([
+          { translate: (start.left - end.left) + 'px ' + (start.top - end.top) + 'px' },
+          { translate: '0 0' }
+        ], { duration, easing: 'cubic-bezier(.22,.8,.2,1)' });
+      }
       if (checkSolved()) {
-        setTimeout(showSolved, 180);
+        isLocked = true;
+        winTimeout = setTimeout(showSolved, duration);
       }
     }
 
     /* ─── Shuffle ───────────────────────────────────── */
     function shuffleBoard() {
+      clearTimeout(winTimeout);
+      isLocked = false;
       const n = gridSize * gridSize;
       const shuffles = n * 30;
       for (let i = 0; i < shuffles; i++) {
@@ -673,6 +693,7 @@
 
     /* ─── Confetti ──────────────────────────────────── */
     function launchConfetti() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const colors = ['#a78bfa', '#60a5fa', '#34d399', '#f472b6', '#fb923c', '#facc15'];
       confettiCtr.innerHTML = '';
       for (let i = 0; i < 80; i++) {

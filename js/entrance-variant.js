@@ -3,7 +3,12 @@ function showIntroSkip(dismiss, signal) {
   const options = { signal };
   button.hidden = false;
 
-  window.addEventListener('pointermove', (event) => {
+  // Coalesce high-frequency pointer input into one layout read per frame.
+  let pendingFrame = 0;
+  let pointer;
+  function positionSkip() {
+    pendingFrame = 0;
+    const event = pointer;
     if (event.pointerType !== 'mouse') {
       button.classList.remove('is-following');
       return;
@@ -18,6 +23,10 @@ function showIntroSkip(dismiss, signal) {
       ? event.clientY + 14 : Math.max(6, event.clientY - height - 10);
     button.style.setProperty('--intro-skip-position', `translate(${x}px, ${y}px)`);
     button.classList.add('is-following');
+  }
+  window.addEventListener('pointermove', event => {
+    pointer = event;
+    if (!pendingFrame) pendingFrame = requestAnimationFrame(positionSkip);
   }, options);
   window.addEventListener('pointerdown', (event) => {
     if (!button.contains(event.target)) dismiss();
@@ -30,6 +39,7 @@ function showIntroSkip(dismiss, signal) {
     if (event.detail === 0) document.querySelector('#main').focus({ preventScroll: true });
   }, options);
   signal.addEventListener('abort', () => {
+    cancelAnimationFrame(pendingFrame);
     button.hidden = true;
     document.dispatchEvent(new Event('introend'));
   }, { once: true });

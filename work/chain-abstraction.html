@@ -68,21 +68,24 @@
   <!-- Back Navigation -->
   <nav class="cs-back" aria-label="Breadcrumb">
     <div class="container">
-      <a href="javascript:history.back()" class="cs-back-link">← Back</a>
+      <a href="../work#project-chain-abstraction" class="cs-back-link">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M17 10H3m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        All work
+      </a>
     </div>
   </nav>
 
   <main id="main" tabindex="-1">
-    <header class="cs-header section">
+    <header class="cs-header" data-enter>
       <div class="container">
         <div class="cs-header-grid">
-
-          <!-- Left: Metadata -->
+          <div class="cs-header-content">
+            <h1 class="cs-title">Chain Abstraction</h1>
+            <p class="cs-subtitle">I designed a payment flow that lets people send crypto across blockchains without switching networks themselves.</p>
+          </div>
           <div class="cs-meta">
-            <div class="cs-meta-item">
-              <span class="text-label">Exploration</span>
-              <span class="cs-meta-value">Web3 Design</span>
-            </div>
             <div class="cs-meta-item">
               <span class="text-label">Role</span>
               <span class="cs-meta-value">UI/UX Designer</span>
@@ -93,24 +96,13 @@
             </div>
             <div class="cs-meta-item">
               <span class="text-label">Platform</span>
-              <span class="cs-meta-value">Web App</span>
+              <span class="cs-meta-value">Web app</span>
             </div>
             <div class="cs-meta-item">
               <span class="text-label">Status</span>
-              <span class="cs-status-badge cs-status-badge--exploration">Visual Exploration</span>
+              <span class="cs-meta-value">Design concept</span>
             </div>
           </div>
-
-          <!-- Right: Title + description -->
-          <div class="cs-header-content">
-            <div class="cs-tags">
-              <span class="tag">Web3</span>
-              <span class="tag">Case Study</span>
-            </div>
-            <h1 class="cs-title">Chain Abstraction</h1>
-            <p class="cs-subtitle">Simplifying Web3: Seamless payments across multiple blockchains without friction.</p>
-          </div>
-
         </div>
       </div>
     </header>
@@ -127,14 +119,14 @@
       <div class="container">
 
         <div class="cs-row">
-          <span class="cs-row-label">The Challenge</span>
+          <h2 class="cs-row-label">The Challenge</h2>
           <div class="cs-row-content">
             <p>Right now, using different blockchains is like having to carry different currencies for different stores and manually exchanging them at the door. The average person shouldn't need to understand cross-chain bridges or gas fees to use blockchain apps—they should just work.</p>
           </div>
         </div>
 
         <div class="cs-row">
-          <span class="cs-row-label">The Concept</span>
+          <h2 class="cs-row-label">The Concept</h2>
           <div class="cs-row-content">
             <p>Chain abstraction is basically making it dead simple for users to pay for stuff on the blockchain without having to think about which chain they're using or what tokens they have. Imagine walking into a store and being able to pay with whatever you've got in your pocket—cash, credit card, or even foreign currency—and the store just handles it without you having to worry about the details.</p>
             <p>In crypto terms, if you want to pay for something with ETH but the app runs on Solana, chain abstraction handles all the messy conversion stuff in the background. You don't need to manually bridge tokens or switch networks—you just click "pay" and the system figures out the rest.</p>
@@ -142,10 +134,10 @@
         </div>
 
         <div class="cs-row">
-          <span class="cs-row-label">User Flow &amp; Interface</span>
+          <h2 class="cs-row-label">User Flow &amp; Interface</h2>
           <div class="cs-row-content">
             <p>We designed a step-by-step payment flow that abstracts away the technical complexities, keeping the interface simple and focused entirely on the user's intent:</p>
-            
+
             <!-- Flow Steps List -->
             <ol>
               <li><strong>Connect Wallet</strong> — Connect any Web3 wallet across different networks in a single step.</li>
@@ -194,48 +186,17 @@
             <!-- Dynamic caption -->
             <p class="cs-image-caption cs-image-caption--full" id="flow-caption" style="margin-bottom: 0;">Connect Wallet — A unified connection dialog supporting multi-chain address resolution.</p>
 
-            <script>
-              (function () {
-                const captions = [
-                  'Connect Wallet — A unified connection dialog supporting multi-chain address resolution.',
-                  'Choose Assets & Convert — Intuitive selector to allocate and convert diverse cross-chain tokens.',
-                  'Select Destination — Straightforward interface to define recipient details and target network currency.',
-                  'Finalize & Route — Real-time transaction route optimization comparing speeds, fees, and execution paths.'
-                ];
-                const carousel = document.getElementById('flow-carousel');
-                const track = carousel.querySelector('.cs-carousel-track');
-                const dots = carousel.querySelectorAll('.cs-dot');
-                const caption = document.getElementById('flow-caption');
-                let current = 0;
-                const total = dots.length;
-
-                function goTo(index) {
-                  track.style.transform = 'translateX(-' + (index * 100) + '%)';
-                  caption.textContent = captions[index];
-                  dots.forEach(function (d, i) {
-                    d.classList.toggle('cs-dot--active', i === index);
-                    d.setAttribute('aria-selected', i === index ? 'true' : 'false');
-                  });
-                  current = index;
-                }
-
-                dots.forEach(function (dot) {
-                  dot.addEventListener('click', function () {
-                    clearInterval(timer);
-                    goTo(parseInt(this.dataset.index));
-                    timer = setInterval(advance, 4000);
-                  });
-                });
-
-                function advance() { goTo((current + 1) % total); }
-                var timer = setInterval(advance, 4000);
-              })();
-            </script>
+            <script type="application/json" id="flow-carousel-copy">[
+  "Connect Wallet — A unified connection dialog supporting multi-chain address resolution.",
+  "Choose Assets & Convert — Intuitive selector to allocate and convert diverse cross-chain tokens.",
+  "Select Destination — Straightforward interface to define recipient details and target network currency.",
+  "Finalize & Route — Real-time transaction route optimization comparing speeds, fees, and execution paths."
+]</script>
           </div>
         </div>
 
         <div class="cs-row">
-          <span class="cs-row-label">Reflection</span>
+          <h2 class="cs-row-label">Reflection</h2>
           <div class="cs-row-content">
             <p>Web3 UX represents one of the largest friction points for mainstream adoption. By removing the need for manual bridging and gas fee complexity, chain abstraction changes the paradigm of crypto interactions.</p>
             <p>This exploration was a deep-dive into simplifying transaction states, managing latency transparency, and building a user experience that prioritizes user intent over protocol mechanics.</p>
@@ -249,13 +210,13 @@
       <div class="container">
         <div class="cs-next-header">
           <h2 class="cs-next-title">Up next</h2>
-          <a href="../work" class="cs-next-btn">All works ↗</a>
+          <a href="../work#project-chain-abstraction" class="cs-next-btn">All work ↗</a>
         </div>
         <div class="grid-work">
           <!-- Card 1: Reliance HMO -->
           <article class="card" data-domain="fintech">
             <a href="reliance" class="card-link">
-              <div class="card-image-wrapper">
+              <div class="card-image-wrapper" style="view-transition-name: cover-reliance">
                 <div class="card-image">
                   <img width="1440" height="1024" src="../img/Reliance/Header.webp" alt="Reliance Project Cover" loading="lazy" decoding="async">
                 </div>
@@ -283,7 +244,7 @@
           <!-- Card 2: Gladys AI -->
           <article class="card" data-domain="health">
             <a href="gladys" class="card-link">
-              <div class="card-image-wrapper">
+              <div class="card-image-wrapper" style="view-transition-name: cover-gladys">
                 <div class="card-image">
                   <img width="1440" height="1080" src="../img/Gladys/Cover image.webp" alt="Gladys AI Project Cover" loading="lazy" decoding="async">
                 </div>
@@ -407,6 +368,7 @@
   </footer>
 
   <script src="../js/main.js" defer></script>
+  <script src="../js/case-study.js" defer></script>
 </body>
 
 </html>

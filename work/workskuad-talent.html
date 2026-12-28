@@ -67,21 +67,24 @@
 
   <nav class="cs-back" aria-label="Breadcrumb">
     <div class="container">
-      <a href="javascript:history.back()" class="cs-back-link">← Back</a>
+      <a href="../work#project-workskuad-talent" class="cs-back-link">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M17 10H3m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        All work
+      </a>
     </div>
   </nav>
 
   <main id="main" tabindex="-1">
-    <header class="cs-header section">
+    <header class="cs-header" data-enter>
       <div class="container">
         <div class="cs-header-grid">
-
-          <!-- Left: Metadata -->
+          <div class="cs-header-content">
+            <h1 class="cs-title">Workskuad Talent</h1>
+            <p class="cs-subtitle">At Goodtalent Corp, I led the design of a platform where recruiters review candidates and job seekers track their applications.</p>
+          </div>
           <div class="cs-meta">
-            <div class="cs-meta-item">
-              <span class="text-label">Company</span>
-              <span class="cs-meta-value">Workskuad (Goodtalent Corp)</span>
-            </div>
             <div class="cs-meta-item">
               <span class="text-label">Role</span>
               <span class="cs-meta-value">Lead Product Designer</span>
@@ -92,28 +95,13 @@
             </div>
             <div class="cs-meta-item">
               <span class="text-label">Platform</span>
-              <span class="cs-meta-value">Web App</span>
+              <span class="cs-meta-value">Web app</span>
             </div>
             <div class="cs-meta-item">
               <span class="text-label">Status</span>
-              <span class="cs-status-badge cs-status-badge--shipped">Shipped</span>
+              <span class="cs-meta-value">Shipped</span>
             </div>
           </div>
-
-          <!-- Right: Title + description -->
-          <div class="cs-header-content">
-            <div class="cs-tags">
-              <span class="tag">Web App</span>
-              <span class="tag">Hiring Platform</span>
-              <span class="tag">Recruitment</span>
-              <span class="tag">AI</span>
-              <span class="tag">SaaS</span>
-            </div>
-            <h1 class="cs-title">Reimagining Talent Acquisition: A Complete Recruitment Ecosystem</h1>
-            <p class="cs-subtitle">Designing a dual-sided recruitment ecosystem that serves both hiring teams and job
-              seekers.</p>
-          </div>
-
         </div>
       </div>
     </header>
@@ -130,7 +118,7 @@
       <div class="container">
 
         <div class="cs-row">
-          <span class="cs-row-label">Team & Ownership</span>
+          <h2 class="cs-row-label">Team & Ownership</h2>
           <div class="cs-row-content">
             <div class="cs-team-block">
               <div class="cs-team-item">
@@ -138,15 +126,15 @@
                 <span class="cs-team-item-value">1 Product Manager, 3 Frontend Engineers, 2 Backend Engineers, 1 Lead Product Designer (me)</span>
               </div>
               <div class="cs-team-item">
-                <span class="cs-team-item-label">What I Led</span>
+                <span class="cs-team-item-label">My responsibilities</span>
                 <span class="cs-team-item-value">Design strategy, user research, page structure and navigation, experience design for both employers and candidates, reusable components, and quality reviews across both platforms</span>
               </div>
               <div class="cs-team-item">
-                <span class="cs-team-item-label">What PM Owned</span>
+                <span class="cs-team-item-label">Product manager’s role</span>
                 <span class="cs-team-item-value">Product roadmap, client demos, pricing model, launch strategy for early clients</span>
               </div>
               <div class="cs-team-item">
-                <span class="cs-team-item-label">Key Collaboration</span>
+                <span class="cs-team-item-label">Collaboration</span>
                 <span class="cs-team-item-value">Led weekly design reviews with engineering. Co-ran user interviews with PM. Presented design reasoning to company leadership for the AI-scoring feature</span>
               </div>
             </div>
@@ -154,7 +142,7 @@
         </div>
 
         <div class="cs-row">
-          <span class="cs-row-label">The Challenge</span>
+          <h2 class="cs-row-label">The Challenge</h2>
           <div class="cs-row-content">
             <p>The recruitment landscape had a fundamental problem: companies couldn't efficiently find quality talent,
               while skilled professionals faced opaque, frustrating application processes. The goal was to design a
@@ -169,7 +157,7 @@
         </div>
 
         <div class="cs-row">
-          <span class="cs-row-label">Research & Pain Points</span>
+          <h2 class="cs-row-label">Research & Pain Points</h2>
           <div class="cs-row-content">
             <p>I conducted 12 interviews across both sides of the marketplace — 6 with HR managers and hiring leads at small businesses, and 6 with active job seekers in the Nigerian tech ecosystem. I also reviewed 4 competing hiring platforms to spot gaps and opportunities.</p>
             <div class="cs-evidence">
@@ -183,7 +171,6 @@
               <li>Streamlined candidate communication.</li>
               <li>Data-driven decision-making tools.</li>
             </ul>
-            <br>
             <p><strong>Candidates Wanted:</strong></p>
             <ul>
               <li>Transparent application tracking.</li>
@@ -195,7 +182,7 @@
         </div>
 
         <div class="cs-row">
-          <span class="cs-row-label">The Solution</span>
+          <h2 class="cs-row-label">The Solution</h2>
           <div class="cs-row-content">
             <p><strong>For Companies: Command &amp; Control</strong></p>
             <ul>
@@ -248,27 +235,6 @@
               </div>
             </div>
 
-            <script>
-              (function () {
-                const carousel = document.getElementById('companies-carousel');
-                if (!carousel) return;
-                const track = carousel.querySelector('.cs-carousel-track');
-                const dots = carousel.querySelectorAll('.cs-dot');
-
-                dots.forEach((dot, index) => {
-                  dot.addEventListener('click', () => {
-                    dots.forEach(d => {
-                      d.classList.remove('cs-dot--active');
-                      d.setAttribute('aria-selected', 'false');
-                    });
-                    dot.classList.add('cs-dot--active');
-                    dot.setAttribute('aria-selected', 'true');
-                    track.style.transform = `translateX(-${index * 100}%)`;
-                  });
-                });
-              })();
-            </script>
-            <br>
             <p><strong>For Candidates: Transparency &amp; Empowerment</strong></p>
             <ul>
               <li><strong>Guided Profile Creation:</strong> Progressive disclosure to build comprehensive profiles
@@ -315,31 +281,11 @@
               </div>
             </div>
 
-            <script>
-              (function () {
-                const carousel = document.getElementById('candidates-carousel');
-                if (!carousel) return;
-                const track = carousel.querySelector('.cs-carousel-track');
-                const dots = carousel.querySelectorAll('.cs-dot');
-
-                dots.forEach((dot, index) => {
-                  dot.addEventListener('click', () => {
-                    dots.forEach(d => {
-                      d.classList.remove('cs-dot--active');
-                      d.setAttribute('aria-selected', 'false');
-                    });
-                    dot.classList.add('cs-dot--active');
-                    dot.setAttribute('aria-selected', 'true');
-                    track.style.transform = `translateX(-${index * 100}%)`;
-                  });
-                });
-              })();
-            </script>
           </div>
         </div>
 
         <div class="cs-row">
-          <span class="cs-row-label">Key Design Decisions</span>
+          <h2 class="cs-row-label">Key Design Decisions</h2>
           <div class="cs-row-content">
             <ul>
               <li><strong>Mobile-First for Candidates:</strong> Touch-friendly interfaces recognizing that most
@@ -353,7 +299,7 @@
         </div>
 
         <div class="cs-row">
-          <span class="cs-row-label">Impact</span>
+          <h2 class="cs-row-label">Impact</h2>
           <div class="cs-row-content">
             <p><strong>Companies:</strong> Increased time reviewing individual candidates, improved feedback quality,
               and data-driven job posting refinement.</p>
@@ -365,7 +311,7 @@
         </div>
 
         <div class="cs-row">
-          <span class="cs-row-label">Design Screens Summary</span>
+          <h2 class="cs-row-label">Design Screens Summary</h2>
           <div class="cs-row-content">
             <ul>
               <li><strong>Recruitment Dashboard:</strong> Intuitive talent dashboard for monitoring active job openings,
@@ -422,29 +368,8 @@
           </div>
         </div>
 
-        <script>
-          (function () {
-            const carousel = document.getElementById('summary-carousel');
-            if (!carousel) return;
-            const track = carousel.querySelector('.cs-carousel-track');
-            const dots = carousel.querySelectorAll('.cs-dot');
-
-            dots.forEach((dot, index) => {
-              dot.addEventListener('click', () => {
-                dots.forEach(d => {
-                  d.classList.remove('cs-dot--active');
-                  d.setAttribute('aria-selected', 'false');
-                });
-                dot.classList.add('cs-dot--active');
-                dot.setAttribute('aria-selected', 'true');
-                track.style.transform = `translateX(-${index * 100}%)`;
-              });
-            });
-          })();
-        </script>
-
         <div class="cs-row">
-          <span class="cs-row-label">Future Evolution</span>
+          <h2 class="cs-row-label">Future Evolution</h2>
           <div class="cs-row-content">
             <ul>
               <li><strong>Enhanced Matching Intelligence:</strong> Skills-based algorithms and cultural fit assessments.
@@ -457,19 +382,16 @@
         </div>
 
         <div class="cs-row">
-          <span class="cs-row-label">What I Got Wrong</span>
+          <h2 class="cs-row-label">What I Got Wrong</h2>
           <div class="cs-row-content">
-            <div class="cs-judgment">
-              <span class="cs-judgment-label">⚠ Honest reflection</span>
-              <p><strong>I initially designed the candidate experience as an afterthought.</strong> My first round of design focused entirely on the employer dashboard. When we showed the candidate portal to 3 job seekers in our second round of testing, they found it confusing — the application status labels used internal recruiter terminology ("Screening," "Pipeline Review") that meant nothing to them. I redesigned the status system to use plain language ("Application received," "Under review," "Interview scheduled") and added email notifications at each stage change. This single change drove the 45% increase in application completion.</p>
-              <p><strong>The AI scoring feature almost didn't ship.</strong> Leadership wanted an AI-generated "fit score" for each candidate. I pushed back strongly — showing scores without explaining the reasoning would feel opaque and potentially discriminatory. After two rounds of debate, we compromised: the system surfaces "skills match" indicators based on job description keywords vs. resume content, but deliberately avoids a single numerical score. I presented this rationale to the CEO directly.</p>
-              <p><strong>We cut 40% of the planned first version.</strong> The original plan included interview scheduling, automated reference checks, and a salary negotiation tool. I pushed to cut these so we could focus on the core hiring flow — from posting a job to making a hire. This was contentious — the PM wanted scheduling because clients asked for it — but launching simpler meant we shipped 6 weeks earlier and could test whether the core experience worked first.</p>
-            </div>
+            <p><strong>I initially designed the candidate experience as an afterthought.</strong> My first round of design focused entirely on the employer dashboard. When we showed the candidate portal to 3 job seekers in our second round of testing, they found it confusing — the application status labels used internal recruiter terminology ("Screening," "Pipeline Review") that meant nothing to them. I redesigned the status system to use plain language ("Application received," "Under review," "Interview scheduled") and added email notifications at each stage change. This single change drove the 45% increase in application completion.</p>
+            <p><strong>The AI scoring feature almost didn't ship.</strong> Leadership wanted an AI-generated "fit score" for each candidate. I pushed back strongly — showing scores without explaining the reasoning would feel opaque and potentially discriminatory. After two rounds of debate, we compromised: the system surfaces "skills match" indicators based on job description keywords vs. resume content, but deliberately avoids a single numerical score. I presented this rationale to the CEO directly.</p>
+            <p><strong>We cut 40% of the planned first version.</strong> The original plan included interview scheduling, automated reference checks, and a salary negotiation tool. I pushed to cut these so we could focus on the core hiring flow — from posting a job to making a hire. This was contentious — the PM wanted scheduling because clients asked for it — but launching simpler meant we shipped 6 weeks earlier and could test whether the core experience worked first.</p>
           </div>
         </div>
 
         <div class="cs-row">
-          <span class="cs-row-label">Personal Reflection</span>
+          <h2 class="cs-row-label">Personal Reflection</h2>
           <div class="cs-row-content">
             <p>Success in marketplace design comes from building a single ecosystem where both sides thrive together.
               The biggest challenge was resisting the urge to build everything at once, focusing instead on core
@@ -485,13 +407,13 @@
       <div class="container">
         <div class="cs-next-header">
           <h2 class="cs-next-title">Up next</h2>
-          <a href="../work" class="cs-next-btn">All works ↗</a>
+          <a href="../work#project-workskuad-talent" class="cs-next-btn">All work ↗</a>
         </div>
         <div class="grid-work">
           <!-- Card 1: Workskuad Payroll -->
           <article class="card" data-domain="hr">
             <a href="workskuad-payroll" class="card-link">
-              <div class="card-image-wrapper">
+              <div class="card-image-wrapper" style="view-transition-name: cover-workskuad-payroll">
                 <div class="card-image">
                   <img width="1440" height="1024" src="../img/Workskuad Payroll/Cover image.webp" alt="Workskuad Payroll Project Cover" loading="lazy" decoding="async">
                 </div>
@@ -519,13 +441,13 @@
           <!-- Card 2: KeraShopper -->
           <article class="card" data-domain="product">
             <a href="kerashopper" class="card-link">
-              <div class="card-image-wrapper">
+              <div class="card-image-wrapper" style="view-transition-name: cover-kerashopper">
                 <div class="card-image">
                   <img width="1440" height="800" src="../img/Kerashopper banner.webp" alt="KeraShopper Project Cover" loading="lazy" decoding="async">
                 </div>
                 <div class="card-overlay-tags">
                   <span class="overlay-tag">Product Design</span>
-                  <span class="overlay-tag tag-light">Mobile App</span>
+                  <span class="overlay-tag tag-light">Mobile app</span>
                 </div>
                 <span class="card-status-tag card-status-tag--shipped">Shipped</span>
                 <div class="card-overlay-arrow">
@@ -643,6 +565,7 @@
   </footer>
 
   <script src="../js/main.js" defer></script>
+  <script src="../js/case-study.js" defer></script>
 </body>
 
 </html>

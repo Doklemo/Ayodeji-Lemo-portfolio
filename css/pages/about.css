@@ -53,8 +53,23 @@ main p + .about-link { margin-top:16px; }
 .picks img { aspect-ratio:4/5; height:auto; border-radius:var(--radius-md); }
 .picks figcaption { font-size:14px; font-weight:500; margin-top:10px; }
 @media(prefers-reduced-motion:no-preference) {
-  .career-list summary::after,.off-hours label { transition:transform 250ms var(--ease-out),background-color 180ms,color 180ms; }
-  .career-list details[open] > div,.picks figure,.about-hero-inner { animation:about-in 380ms var(--ease-out) backwards; }
+  .career-list summary::after,.off-hours label { transition:transform 360ms var(--ease-spring),background-color 180ms var(--ease-standard),color 180ms var(--ease-standard); }
+  .off-hours label:active { transform:scale(.96); }
+  .picks figure,.about-hero-inner { animation:about-in 380ms var(--ease-soft) backwards; }
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+    .career-list { interpolate-size:allow-keywords; }
+    .career-list details::details-content {
+      height:0;
+      overflow:clip;
+      opacity:0;
+      transition:height 360ms cubic-bezier(.35,0,.2,1),opacity 180ms var(--ease-standard),content-visibility 360ms allow-discrete;
+    }
+    .career-list details[open]::details-content {
+      height:auto;
+      opacity:1;
+      transition-delay:0s,65ms,0s;
+    }
+  }
   .picks figure + figure { animation-delay:60ms; }
   .about-photo-frame img { transition:transform 500ms var(--ease-out); }
   .about-photo-frame:hover img { transform:scale(1.025); }
